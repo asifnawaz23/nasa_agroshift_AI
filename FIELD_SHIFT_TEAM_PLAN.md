@@ -138,10 +138,10 @@ ECOSTRESS, Landsat/Sentinel-2 field-level mapping, GRACE groundwater trends, GED
                                          └─ ai/ (LLM client, grounded prompts, response cache)  ──▶  LLM API
 ```
 
-- **Backend:** Python, Django, Django REST Framework, `requests`, `pandas`, `numpy`, `dj-database-url`, `whitenoise`, `django-cors-headers`, `gunicorn`, `psycopg[binary]`, plus the LLM provider SDK (for example `anthropic`).
+- **Backend:** Python, Django, Django REST Framework, `requests`, `pandas`, `numpy`, `dj-database-url`, `whitenoise`, `django-cors-headers`, `gunicorn`, `psycopg[binary]`, plus the LLM provider client (Google Gemini over REST).
 - **Frontend:** React + Vite, `react-leaflet` (map), `recharts` (charts, animated transitions). Plain CSS or Tailwind.
 - **Database:** Postgres (Neon free tier). Seeded from files in the repo.
-- **LLM:** one provider, server-side only, key in `LLM_API_KEY` env var. Default model set in `settings.LLM_MODEL` (for example `gemini-flash-lite-latest`). **VERIFY** free credits or budget in the first hour.
+- **LLM:** one provider, server-side only, key in `LLM_API_KEY` env var. Model set by `GEMINI_MODEL` (default `gemini-flash-lite-latest`). **VERIFY** free credits or budget in the first hour.
 - **No** Celery, no auth, no user accounts, no microservices, no native mobile app.
 
 ### Repo layout (monorepo)
@@ -650,7 +650,7 @@ CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").sp
 CORS_ALLOWED_ORIGINS = [o for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",") if o]
 
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
-LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-flash-lite-latest")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -681,7 +681,7 @@ REST_FRAMEWORK = {
 ### Render configuration
 - **Build command:** `./build.sh`
 - **Start command:** `gunicorn config.wsgi:application --workers 2 --timeout 60`
-- **Env vars:** `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `CORS_ALLOWED_ORIGINS`, `DEBUG=0`, `PYTHON_VERSION`, `LLM_API_KEY`, `LLM_MODEL`
+- **Env vars:** `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `CORS_ALLOWED_ORIGINS`, `DEBUG=0`, `PYTHON_VERSION`, `GEMINI_API_KEY`
 
 `backend/build.sh`:
 ```bash

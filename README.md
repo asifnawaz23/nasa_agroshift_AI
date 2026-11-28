@@ -8,7 +8,7 @@
   <img alt="Django 6" src="https://img.shields.io/badge/Django-6-092E20?style=flat-square&logo=django&logoColor=white" />
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" />
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-  <img alt="144 backend tests" src="https://img.shields.io/badge/tests-144_pytest-A6E35A?style=flat-square&logo=pytest&logoColor=white" />
+  <img alt="153 passing tests" src="https://img.shields.io/badge/tests-153_passing-A6E35A?style=flat-square&logo=pytest&logoColor=white" />
 </p>
 
 <p align="center">
@@ -65,7 +65,7 @@ flowchart LR
 ## Architecture
 
 <p align="center">
-  <img src="docs/readme/architecture.svg" width="100%" alt="Isometric 3D architecture. A React 19 and Vite client on Vercel (Leaflet map, What-If sliders, chat and voice) calls a Django REST API on Render (datasources, engine and ai modules) over HTTPS. The API caches analyses, crops, pins and chat history in Neon PostgreSQL. NASA POWER, SMAP, MODIS NDVI, SoilGrids and an LLM provider feed the API." />
+  <img src="docs/readme/architecture.svg" width="100%" alt="Isometric 3D architecture. A React 19 and Vite client on Vercel (Leaflet map, What-If sliders, chat and voice) calls a Django REST API on Render (datasources, engine and ai modules) over HTTPS. The API caches analyses, crops, pins and chat history in Neon PostgreSQL. NASA POWER, SMAP, MODIS NDVI, SoilGrids and Google Gemini feed the API." />
 </p>
 
 <details>
@@ -127,7 +127,7 @@ Each alert names the trigger value, the threshold, the crop stage and a preventi
 | **Frontend** | React 19 · Vite · React Router · Redux Toolkit · React Leaflet · Tailwind CSS · React Hook Form + Yup · Web Speech API |
 | **Backend** | Python 3.12 · Django 6 · Django REST Framework · pandas · NumPy · Gunicorn · WhiteNoise |
 | **Data** | PostgreSQL (Neon) · NASA POWER API · ISRIC SoilGrids · SMAP + MODIS NDVI via AppEEARS |
-| **AI** | Google Gemini (free tier) or Anthropic, server-side only, grounded prompts, response cache, rate limit |
+| **AI** | Google Gemini (free tier), server-side only, model fallback chain, grounded prompts, response cache, rate limit |
 | **Auth & media** | Argon2 password hashing · Cloudinary for profile photos |
 | **Deploy** | Vercel (client) · Render Blueprint (`render.yaml`) · Neon Postgres |
 
@@ -184,10 +184,11 @@ The full request and response contract is in [`docs/API_CONTRACT.md`](docs/API_C
 
 ```bash
 cd backend
-pytest
+pytest ai engine datasources      # 107 tests: engine, data sources, AI client
+python manage.py test             # 46 tests: API, accounts, crops, locations
 ```
 
-There are **144 test functions** covering the climate profile, scoring, strategies, alerts, explanations, data-source clients (POWER, SoilGrids, pre-pulled files, cache), the AI client and the API endpoints.
+All **153 tests** pass. They cover the climate profile, scoring, strategies, alerts, explanations, data-source clients (POWER, SoilGrids, pre-pulled files, cache), the AI client and the API endpoints.
 
 ## Project structure
 
@@ -196,7 +197,7 @@ nasa_agroshift_AI/
 ├── backend/
 │   ├── engine/        # pure Python: climate profile, ET₀, scenario, scoring, strategies, alerts, explain
 │   ├── datasources/   # NASA POWER + SoilGrids clients, Postgres cache, pre-pulled loaders
-│   ├── ai/            # LLM client (Gemini / Anthropic), grounded prompts, rate limit
+│   ├── ai/            # Gemini client with model fallback, grounded prompts, rate limit
 │   ├── api/           # DRF views: analyze, explain, chat, locations, crops
 │   ├── crops/         # crop models + seed_crops
 │   ├── locations/     # pin models + load_prepulled

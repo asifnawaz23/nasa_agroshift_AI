@@ -196,12 +196,10 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
-# AI explanations (ai/client.py). Empty key = template text only.
+# AI explanations (ai/client.py, Google Gemini). No key = template text only.
+# GEMINI_API_KEY is a Google AI Studio key; LLM_API_KEY still works as a fallback name.
+# GEMINI_MODEL is optional.
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "gemini-flash-lite-latest")
-# Free alternative: a Google AI Studio key in GEMINI_API_KEY (used when LLM_API_KEY is empty,
-# or force it with LLM_PROVIDER=gemini). GEMINI_MODEL is optional.
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")
 
