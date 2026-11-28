@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+<title id="t">AgroShift AI data tiers</title><desc id="d">Isometric stacked 3D layers for the three data tiers: Standard for any point, Featured for the three pins, and US-enhanced for central Iowa with ground data.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06100C"/><stop offset="1" stop-color="#0C1A14"/></linearGradient>
+<radialGradient id="halo" cx="0.72" cy="0.45" r="0.55"><stop stop-color="#A6E35A" stop-opacity="0.16"/><stop offset="1" stop-color="#A6E35A" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#EEF3EA" stroke-opacity="0.035"/></pattern>
+<style>
+.float{animation:float 6s ease-in-out infinite}
+.beam{stroke-dasharray:4 7;animation:beam 1.6s linear infinite}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+.rise{animation:rise 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes beam{to{stroke-dashoffset:-22}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{0%,100%{opacity:.9}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.float,.beam,.pulse,.rise{animation:none!important}}
+
+</style>
+</defs>
+<rect x="2" y="2" width="1196" height="436" rx="16" fill="url(#bg)" stroke="#EEF3EA" stroke-opacity="0.14"/>
+<rect x="2" y="2" width="1196" height="436" rx="16" fill="url(#grid)"/>
+<rect x="2" y="2" width="1196" height="436" rx="16" fill="url(#halo)"/>
+<text x="48" y="56" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A6E35A" font-weight="400" text-anchor="start" letter-spacing="2" >DATA TIERS</text>
+<text x="48" y="86" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#EEF3EA" font-weight="600" text-anchor="start" letter-spacing="0" >More data, more confidence. The app shows the tier on every result.</text>
+<g class="rise"><polygon points="167.0,222.0 300.0,298.8 300.0,277.2 167.0,200.4" fill="#2C4D35" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/><polygon points="433.0,222.0 300.0,298.8 300.0,277.2 433.0,200.4" fill="#203726" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/><polygon points="300.0,123.6 433.0,200.4 300.0,277.2 167.0,200.4" fill="#3E6B4A" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/></g>
+<path d="M439.0 211.4 L560 339" stroke="#3E6B4A" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="3 4"/>
+<circle cx="439.0" cy="211.4" r="3.5" fill="#3E6B4A"/>
+<text x="575" y="333" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >Standard</text>
+<text x="681.0" y="333" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="1.2" >ANY CLICKED POINT</text>
+<text x="575" y="357" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >NASA POWER + SoilGrids, fetched live and cached</text>
+<g class="rise"><polygon points="200.2,188.4 300.0,246.0 300.0,224.4 200.2,166.8" fill="#436E38" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/><polygon points="399.8,188.4 300.0,246.0 300.0,224.4 399.8,166.8" fill="#305028" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/><polygon points="300.0,109.2 399.8,166.8 300.0,224.4 200.2,166.8" fill="#5E9A4E" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/></g>
+<path d="M405.8 177.8 L560 247" stroke="#5E9A4E" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="3 4"/>
+<circle cx="405.8" cy="177.8" r="3.5" fill="#5E9A4E"/>
+<text x="575" y="241" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >Featured</text>
+<text x="681.0" y="241" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="1.2" >SINDH · PUNJAB · IOWA PINS</text>
+<text x="575" y="265" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >+ SMAP soil moisture + MODIS NDVI, pre-pulled</text>
+<g class="rise"><polygon points="233.5,154.8 300.0,193.2 300.0,171.6 233.5,133.2" fill="#77A340" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/><polygon points="366.5,154.8 300.0,193.2 300.0,171.6 366.5,133.2" fill="#56762E" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/><polygon points="300.0,94.8 366.5,133.2 300.0,171.6 233.5,133.2" fill="#A6E35A" stroke="#EEF3EA" stroke-opacity="0.25" stroke-width="1"/></g>
+<path d="M372.5 144.2 L560 155" stroke="#A6E35A" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="3 4"/>
+<circle cx="372.5" cy="144.2" r="3.5" fill="#A6E35A"/>
+<text x="575" y="149" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#A6E35A" font-weight="700" text-anchor="start" letter-spacing="0" >US-enhanced</text>
+<text x="715.5" y="149" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="1.2" >CENTRAL IOWA</text>
+<text x="575" y="173" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >+ SSURGO soil · CDL crop history · PRISM ground check</text>
+</svg>

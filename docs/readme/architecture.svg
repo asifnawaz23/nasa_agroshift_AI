@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">AgroShift AI architecture</title><desc id="d">Isometric 3D architecture: a React client on Vercel talks to a Django REST API on Render, which caches in Neon PostgreSQL. NASA POWER, SMAP, MODIS NDVI, SoilGrids and an LLM provider feed the API.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06100C"/><stop offset="1" stop-color="#0C1A14"/></linearGradient>
+<radialGradient id="halo" cx="0.72" cy="0.45" r="0.55"><stop stop-color="#A6E35A" stop-opacity="0.16"/><stop offset="1" stop-color="#A6E35A" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#EEF3EA" stroke-opacity="0.035"/></pattern>
+<style>
+.float{animation:float 6s ease-in-out infinite}
+.beam{stroke-dasharray:4 7;animation:beam 1.6s linear infinite}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+.rise{animation:rise 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes beam{to{stroke-dashoffset:-22}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{0%,100%{opacity:.9}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.float,.beam,.pulse,.rise{animation:none!important}}
+
+</style>
+</defs>
+<rect x="2" y="2" width="1196" height="556" rx="16" fill="url(#bg)" stroke="#EEF3EA" stroke-opacity="0.14"/>
+<rect x="2" y="2" width="1196" height="556" rx="16" fill="url(#grid)"/>
+<rect x="2" y="2" width="1196" height="556" rx="16" fill="url(#halo)"/>
+<text x="48" y="56" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A6E35A" font-weight="400" text-anchor="start" letter-spacing="2" >SYSTEM ARCHITECTURE</text>
+<text x="48" y="86" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#EEF3EA" font-weight="600" text-anchor="start" letter-spacing="0" >Every number comes from the engine. The LLM only puts it into words.</text>
+<g><polygon points="224.7,265.8 330.0,326.6 330.0,303.0 224.7,242.2" fill="#29596A" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/><polygon points="435.3,265.8 330.0,326.6 330.0,303.0 435.3,242.2" fill="#1D404C" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/><polygon points="330.0,181.4 435.3,242.2 330.0,303.0 224.7,242.2" fill="#397C94" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 232.9 262.9)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">leaflet map</text>
+<g><polygon points="224.7,236.2 330.0,297.0 330.0,273.4 224.7,212.6" fill="#316D83" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/><polygon points="435.3,236.2 330.0,297.0 330.0,273.4 435.3,212.6" fill="#234F5E" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/><polygon points="330.0,151.8 435.3,212.6 330.0,273.4 224.7,212.6" fill="#4598B6" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 232.9 233.3)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">what-if sliders</text>
+<g><polygon points="224.7,206.5 330.0,267.3 330.0,243.8 224.7,183.0" fill="#3B819B" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/><polygon points="435.3,206.5 330.0,267.3 330.0,243.8 435.3,183.0" fill="#2A5D70" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/><polygon points="330.0,122.2 435.3,183.0 330.0,243.8 224.7,183.0" fill="#52B4D8" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 232.9 203.7)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">chat · voice</text>
+<text x="330.0" y="360.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#EEF3EA" font-weight="650" text-anchor="middle" letter-spacing="0" >React 19 · Vite</text>
+<text x="330.0" y="380.6" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#5CC8F0" font-weight="400" text-anchor="middle" letter-spacing="1.8" >VERCEL</text>
+<g><polygon points="481.4,265.8 586.7,326.6 586.7,303.0 481.4,242.2" fill="#496427" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/><polygon points="692.0,265.8 586.7,326.6 586.7,303.0 692.0,242.2" fill="#35481C" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/><polygon points="586.7,181.4 692.0,242.2 586.7,303.0 481.4,242.2" fill="#668C37" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 489.6 262.9)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">datasources/</text>
+<g><polygon points="481.4,236.2 586.7,297.0 586.7,273.4 481.4,212.6" fill="#5A7B30" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/><polygon points="692.0,236.2 586.7,297.0 586.7,273.4 692.0,212.6" fill="#415923" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/><polygon points="586.7,151.8 692.0,212.6 586.7,273.4 481.4,212.6" fill="#7EAC44" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 489.6 233.3)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">engine/</text>
+<g><polygon points="481.4,206.5 586.7,267.3 586.7,243.8 481.4,183.0" fill="#6B923A" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/><polygon points="692.0,206.5 586.7,267.3 586.7,243.8 692.0,183.0" fill="#4D6A2A" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/><polygon points="586.7,122.2 692.0,183.0 586.7,243.8 481.4,183.0" fill="#95CC51" stroke="#A6E35A" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 489.6 203.7)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">ai/</text>
+<text x="586.6899296817077" y="360.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#EEF3EA" font-weight="650" text-anchor="middle" letter-spacing="0" >Django + DRF</text>
+<text x="586.6899296817077" y="380.6" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#A6E35A" font-weight="400" text-anchor="middle" letter-spacing="1.8" >RENDER</text>
+<g><polygon points="738.1,265.8 843.4,326.6 843.4,303.0 738.1,242.2" fill="#6C501E" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/><polygon points="948.7,265.8 843.4,326.6 843.4,303.0 948.7,242.2" fill="#4E3A15" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/><polygon points="843.4,181.4 948.7,242.2 843.4,303.0 738.1,242.2" fill="#96702A" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 746.3 262.9)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">analysis cache</text>
+<g><polygon points="738.1,236.2 843.4,297.0 843.4,273.4 738.1,212.6" fill="#836224" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/><polygon points="948.7,236.2 843.4,297.0 843.4,273.4 948.7,212.6" fill="#5F471A" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/><polygon points="843.4,151.8 948.7,212.6 843.4,273.4 738.1,212.6" fill="#B78933" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 746.3 233.3)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">crops · pins</text>
+<g><polygon points="738.1,206.5 843.4,267.3 843.4,243.8 738.1,183.0" fill="#9C742B" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/><polygon points="948.7,206.5 843.4,267.3 843.4,243.8 948.7,183.0" fill="#70541F" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/><polygon points="843.4,122.2 948.7,183.0 843.4,243.8 738.1,183.0" fill="#D9A23D" stroke="#F2B544" stroke-opacity="0.55" stroke-width="1"/></g>
+<text transform="matrix(0.8660 0.5000 0 1 746.3 203.7)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#06100C">chat history</text>
+<text x="843.3798593634153" y="360.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#EEF3EA" font-weight="650" text-anchor="middle" letter-spacing="0" >PostgreSQL</text>
+<text x="843.3798593634153" y="380.6" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#F2B544" font-weight="400" text-anchor="middle" letter-spacing="1.8" >NEON</text>
+<path class="beam" d="M330.0 179.0 Q458.3 107.0 586.7 179.0" fill="none" stroke="#EEF3EA" stroke-opacity="0.6" stroke-width="1.6"/>
+<circle cx="586.7" cy="179.0" r="3.5" fill="#EEF3EA"/>
+<text x="458.34496484085383" y="116.96000000000004" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="middle" letter-spacing="1" >HTTPS · JSON</text>
+<path class="beam" d="M586.7 179.0 Q715.0 107.0 843.4 179.0" fill="none" stroke="#EEF3EA" stroke-opacity="0.6" stroke-width="1.6"/>
+<circle cx="843.4" cy="179.0" r="3.5" fill="#EEF3EA"/>
+<text x="715.0348945225614" y="116.96000000000004" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="middle" letter-spacing="1" >cached payloads</text>
+<path class="beam" d="M191 458 Q191 420 534.0 360.2" fill="none" stroke="#5CC8F0" stroke-opacity="0.5" stroke-width="1.3"/>
+<rect x="96" y="458" width="190" height="58" rx="10" fill="#06100C" stroke="#5CC8F0" stroke-opacity="0.5"/>
+<rect x="96" y="458" width="190" height="58" rx="10" fill="#5CC8F0" fill-opacity="0.07"/>
+<text x="112" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#EEF3EA" font-weight="650" text-anchor="start" letter-spacing="0" >NASA POWER</text>
+<text x="112" y="502" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >daily climate · any point</text>
+<path class="beam" d="M395 458 Q395 420 534.0 360.2" fill="none" stroke="#5CC8F0" stroke-opacity="0.5" stroke-width="1.3"/>
+<rect x="300" y="458" width="190" height="58" rx="10" fill="#06100C" stroke="#5CC8F0" stroke-opacity="0.5"/>
+<rect x="300" y="458" width="190" height="58" rx="10" fill="#5CC8F0" fill-opacity="0.07"/>
+<text x="316" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#EEF3EA" font-weight="650" text-anchor="start" letter-spacing="0" >SMAP</text>
+<text x="316" y="502" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >root-zone soil moisture</text>
+<path class="beam" d="M599 458 Q599 420 534.0 360.2" fill="none" stroke="#5CC8F0" stroke-opacity="0.5" stroke-width="1.3"/>
+<rect x="504" y="458" width="190" height="58" rx="10" fill="#06100C" stroke="#5CC8F0" stroke-opacity="0.5"/>
+<rect x="504" y="458" width="190" height="58" rx="10" fill="#5CC8F0" fill-opacity="0.07"/>
+<text x="520" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#EEF3EA" font-weight="650" text-anchor="start" letter-spacing="0" >MODIS NDVI</text>
+<text x="520" y="502" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >field greenness</text>
+<path class="beam" d="M803 458 Q803 420 534.0 360.2" fill="none" stroke="#C9A27A" stroke-opacity="0.5" stroke-width="1.3"/>
+<rect x="708" y="458" width="190" height="58" rx="10" fill="#06100C" stroke="#C9A27A" stroke-opacity="0.5"/>
+<rect x="708" y="458" width="190" height="58" rx="10" fill="#C9A27A" fill-opacity="0.07"/>
+<text x="724" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#EEF3EA" font-weight="650" text-anchor="start" letter-spacing="0" >SoilGrids</text>
+<text x="724" y="502" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >texture · carbon · pH</text>
+<path class="beam" d="M1007 458 Q1007 420 534.0 360.2" fill="none" stroke="#C79BF2" stroke-opacity="0.5" stroke-width="1.3"/>
+<rect x="912" y="458" width="190" height="58" rx="10" fill="#06100C" stroke="#C79BF2" stroke-opacity="0.5"/>
+<rect x="912" y="458" width="190" height="58" rx="10" fill="#C79BF2" fill-opacity="0.07"/>
+<text x="928" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#EEF3EA" font-weight="650" text-anchor="start" letter-spacing="0" >LLM</text>
+<text x="928" y="502" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >Gemini · Anthropic</text>
+</svg>

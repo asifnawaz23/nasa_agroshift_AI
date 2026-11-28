@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="t d">
+<title id="t">Three rotation strategies</title><desc id="d">Three isometric 3D platforms, one per strategy: Current corn–soybean, Water-saver sorghum–soybean–wheat with rye cover, and Soil-builder corn with rye, soybean, oats and red clover. Blocks are the crops in each rotation, in order.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06100C"/><stop offset="1" stop-color="#0C1A14"/></linearGradient>
+<radialGradient id="halo" cx="0.72" cy="0.45" r="0.55"><stop stop-color="#A6E35A" stop-opacity="0.16"/><stop offset="1" stop-color="#A6E35A" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#EEF3EA" stroke-opacity="0.035"/></pattern>
+<style>
+.float{animation:float 6s ease-in-out infinite}
+.beam{stroke-dasharray:4 7;animation:beam 1.6s linear infinite}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+.rise{animation:rise 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes beam{to{stroke-dashoffset:-22}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{0%,100%{opacity:.9}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.float,.beam,.pulse,.rise{animation:none!important}}
+
+</style>
+</defs>
+<rect x="2" y="2" width="1196" height="426" rx="16" fill="url(#bg)" stroke="#EEF3EA" stroke-opacity="0.14"/>
+<rect x="2" y="2" width="1196" height="426" rx="16" fill="url(#grid)"/>
+<rect x="2" y="2" width="1196" height="426" rx="16" fill="url(#halo)"/>
+<text x="48" y="56" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A6E35A" font-weight="400" text-anchor="start" letter-spacing="2" >THREE STRATEGIES PER FIELD</text>
+<text x="48" y="86" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#EEF3EA" font-weight="600" text-anchor="start" letter-spacing="0" >Central Iowa templates. Each block is one crop in the cycle, in order.</text>
+<g><polygon points="88.8,182.6 273.1,289.0 273.1,280.6 88.8,174.2" fill="#101B14" stroke="#B9C2B5" stroke-opacity="0.7" stroke-width="1"/><polygon points="332.3,254.8 273.1,289.0 273.1,280.6 332.3,246.4" fill="#0B130E" stroke="#B9C2B5" stroke-opacity="0.7" stroke-width="1"/><polygon points="148.0,140.0 332.3,246.4 273.1,280.6 88.8,174.2" fill="#17261C" stroke="#B9C2B5" stroke-opacity="0.7" stroke-width="1"/></g>
+<g class="rise"><polygon points="161.2,200.8 190.1,217.5 190.1,196.6 161.2,179.9" fill="#AC7929" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="223.0,198.5 190.1,217.5 190.1,196.6 223.0,177.6" fill="#7C571E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="194.1,160.9 223.0,177.6 190.1,196.6 161.2,179.9" fill="#F0A93A" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="198.0,222.1 227.0,238.8 227.0,205.7 198.0,189.0" fill="#64923E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="259.9,219.8 227.0,238.8 227.0,205.7 259.9,186.7" fill="#48692D" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="230.9,170.0 259.9,186.7 227.0,205.7 198.0,189.0" fill="#8CCB57" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<text x="210" y="318" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#B9C2B5" font-weight="700" text-anchor="middle" letter-spacing="0" >Current</text>
+<text x="210" y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#EEF3EA" font-weight="500" text-anchor="middle" letter-spacing="0" >Corn–soybean</text>
+<text x="210" y="363" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="middle" letter-spacing="0.6" >2-year cycle · 2 crop families</text>
+<rect x="147.6" y="381" width="9" height="9" rx="2" fill="#F0A93A"/>
+<text x="160.6" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >maize</text>
+<rect x="203.6" y="381" width="9" height="9" rx="2" fill="#8CCB57"/>
+<text x="216.6" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >soybean</text>
+<g><polygon points="478.8,182.6 663.1,289.0 663.1,280.6 478.8,174.2" fill="#101B14" stroke="#5CC8F0" stroke-opacity="0.7" stroke-width="1"/><polygon points="722.3,254.8 663.1,289.0 663.1,280.6 722.3,246.4" fill="#0B130E" stroke="#5CC8F0" stroke-opacity="0.7" stroke-width="1"/><polygon points="538.0,140.0 722.3,246.4 663.1,280.6 478.8,174.2" fill="#17261C" stroke="#5CC8F0" stroke-opacity="0.7" stroke-width="1"/></g>
+<g class="rise"><polygon points="514.3,179.5 543.3,196.2 543.3,175.3 514.3,158.6" fill="#90552B" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="576.2,177.2 543.3,196.2 543.3,175.3 576.2,156.3" fill="#683D1F" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="547.2,139.6 576.2,156.3 543.3,175.3 514.3,158.6" fill="#C9773D" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="551.2,200.8 580.1,217.5 580.1,184.5 551.2,167.7" fill="#64923E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="613.0,198.5 580.1,217.5 580.1,184.5 613.0,165.5" fill="#48692D" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="584.1,148.7 613.0,165.5 580.1,184.5 551.2,167.7" fill="#8CCB57" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="588.0,222.1 617.0,238.8 617.0,193.6 588.0,176.9" fill="#A68D40" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="649.9,219.8 617.0,238.8 617.0,193.6 649.9,174.6" fill="#78662E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="620.9,157.9 649.9,174.6 617.0,193.6 588.0,176.9" fill="#E7C55A" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="624.9,243.4 653.8,260.1 653.8,202.7 624.9,186.0" fill="#839057" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="686.7,241.1 653.8,260.1 653.8,202.7 686.7,183.7" fill="#5F683F" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="657.8,167.0 686.7,183.7 653.8,202.7 624.9,186.0" fill="#B7C97A" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<text x="600" y="318" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#5CC8F0" font-weight="700" text-anchor="middle" letter-spacing="0" >Water-saver</text>
+<text x="600" y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#EEF3EA" font-weight="500" text-anchor="middle" letter-spacing="0" >Sorghum–soybean–wheat + rye</text>
+<text x="600" y="363" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="middle" letter-spacing="0.6" >3-year cycle · covered over winter</text>
+<rect x="481.6" y="381" width="9" height="9" rx="2" fill="#C9773D"/>
+<text x="494.6" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >sorghum</text>
+<rect x="550.4" y="381" width="9" height="9" rx="2" fill="#8CCB57"/>
+<text x="563.4000000000001" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >soybean</text>
+<rect x="619.2" y="381" width="9" height="9" rx="2" fill="#E7C55A"/>
+<text x="632.2" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >wheat</text>
+<rect x="675.2" y="381" width="9" height="9" rx="2" fill="#B7C97A"/>
+<text x="688.2" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >rye</text>
+<g><polygon points="868.8,182.6 1053.1,289.0 1053.1,280.6 868.8,174.2" fill="#101B14" stroke="#A6E35A" stroke-opacity="0.7" stroke-width="1"/><polygon points="1112.3,254.8 1053.1,289.0 1053.1,280.6 1112.3,246.4" fill="#0B130E" stroke="#A6E35A" stroke-opacity="0.7" stroke-width="1"/><polygon points="928.0,140.0 1112.3,246.4 1053.1,280.6 868.8,174.2" fill="#17261C" stroke="#A6E35A" stroke-opacity="0.7" stroke-width="1"/></g>
+<g class="rise"><polygon points="885.9,168.9 914.8,185.6 914.8,164.7 885.9,148.0" fill="#AC7929" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="947.7,166.6 914.8,185.6 914.8,164.7 947.7,145.7" fill="#7C571E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="918.8,129.0 947.7,145.7 914.8,164.7 885.9,148.0" fill="#F0A93A" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="922.7,190.2 951.7,206.9 951.7,173.8 922.7,157.1" fill="#839057" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="984.6,187.9 951.7,206.9 951.7,173.8 984.6,154.8" fill="#5F683F" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="955.6,138.1 984.6,154.8 951.7,173.8 922.7,157.1" fill="#B7C97A" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="959.6,211.4 988.6,228.2 988.6,182.9 959.6,166.2" fill="#64923E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="1021.5,209.2 988.6,228.2 988.6,182.9 1021.5,163.9" fill="#48692D" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="992.5,147.2 1021.5,163.9 988.6,182.9 959.6,166.2" fill="#8CCB57" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="996.5,232.7 1025.4,249.4 1025.4,192.1 996.5,175.3" fill="#9B9466" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="1058.3,230.4 1025.4,249.4 1025.4,192.1 1058.3,173.1" fill="#706B49" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="1029.4,156.3 1058.3,173.1 1025.4,192.1 996.5,175.3" fill="#D8CE8E" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g class="rise"><polygon points="1033.3,254.0 1062.3,270.7 1062.3,201.2 1033.3,184.5" fill="#8A394C" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="1095.2,251.7 1062.3,270.7 1062.3,201.2 1095.2,182.2" fill="#632937" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="1066.2,165.5 1095.2,182.2 1062.3,201.2 1033.3,184.5" fill="#C0506A" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<text x="990" y="318" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#A6E35A" font-weight="700" text-anchor="middle" letter-spacing="0" >Soil-builder</text>
+<text x="990" y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#EEF3EA" font-weight="500" text-anchor="middle" letter-spacing="0" >Corn + rye–soybean–oats + clover</text>
+<text x="990" y="363" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="middle" letter-spacing="0.6" >3-year cycle · fixes nitrogen</text>
+<rect x="850.0" y="381" width="9" height="9" rx="2" fill="#F0A93A"/>
+<text x="863.0" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >maize</text>
+<rect x="906.0" y="381" width="9" height="9" rx="2" fill="#B7C97A"/>
+<text x="919.0" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >rye</text>
+<rect x="949.2" y="381" width="9" height="9" rx="2" fill="#8CCB57"/>
+<text x="962.2" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >soybean</text>
+<rect x="1018.0" y="381" width="9" height="9" rx="2" fill="#D8CE8E"/>
+<text x="1031.0" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >oats</text>
+<rect x="1067.6" y="381" width="9" height="9" rx="2" fill="#C0506A"/>
+<text x="1080.6" y="389.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >clover</text>
+</svg>

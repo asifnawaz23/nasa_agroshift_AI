@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="t d">
+<title id="t">AgroShift AI</title><desc id="d">Isometric 3D farm with crop plots, a selected field pin and a satellite beaming data down. AgroShift AI turns 20 years of NASA climate data into crop-rotation strategies.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06100C"/><stop offset="1" stop-color="#0C1A14"/></linearGradient>
+<radialGradient id="halo" cx="0.72" cy="0.45" r="0.55"><stop stop-color="#A6E35A" stop-opacity="0.16"/><stop offset="1" stop-color="#A6E35A" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#EEF3EA" stroke-opacity="0.035"/></pattern>
+<style>
+.float{animation:float 6s ease-in-out infinite}
+.beam{stroke-dasharray:4 7;animation:beam 1.6s linear infinite}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+.rise{animation:rise 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes beam{to{stroke-dashoffset:-22}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{0%,100%{opacity:.9}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.float,.beam,.pulse,.rise{animation:none!important}}
+
+</style>
+</defs>
+<rect x="2" y="2" width="1196" height="456" rx="16" fill="url(#bg)" stroke="#EEF3EA" stroke-opacity="0.14"/>
+<rect x="2" y="2" width="1196" height="456" rx="16" fill="url(#grid)"/>
+<rect x="2" y="2" width="1196" height="456" rx="16" fill="url(#halo)"/>
+<text x="56" y="74" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A6E35A" font-weight="400" text-anchor="start" letter-spacing="2" >NASA SPACE APPS CHALLENGE 2026  ·  FIELD SHIFT</text>
+<text x="56" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="62" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >AgroShift AI</text>
+<text x="56" y="192" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >Crop-rotation planning from 20 years of NASA climate data.</text>
+<text x="56" y="218" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >Pick a field, compare three strategies, see the evidence.</text>
+<rect x="56" y="250" width="92" height="28" rx="14" fill="#A6E35A" fill-opacity="0.08" stroke="#A6E35A" stroke-opacity="0.35"/>
+<text x="102.0" y="268.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#A6E35A" font-weight="400" text-anchor="middle" letter-spacing="0" >NASA POWER</text>
+<rect x="158.0" y="250" width="46" height="28" rx="14" fill="#A6E35A" fill-opacity="0.08" stroke="#A6E35A" stroke-opacity="0.35"/>
+<text x="181.2" y="268.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#A6E35A" font-weight="400" text-anchor="middle" letter-spacing="0" >SMAP</text>
+<rect x="214.4" y="250" width="92" height="28" rx="14" fill="#A6E35A" fill-opacity="0.08" stroke="#A6E35A" stroke-opacity="0.35"/>
+<text x="260.4" y="268.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#A6E35A" font-weight="400" text-anchor="middle" letter-spacing="0" >MODIS NDVI</text>
+<rect x="316.4" y="250" width="84" height="28" rx="14" fill="#A6E35A" fill-opacity="0.08" stroke="#A6E35A" stroke-opacity="0.35"/>
+<text x="358.59999999999997" y="268.5" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#A6E35A" font-weight="400" text-anchor="middle" letter-spacing="0" >SoilGrids</text>
+<text x="56" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >3</text>
+<text x="56" y="368" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5B6E62" font-weight="400" text-anchor="start" letter-spacing="0.5" >strategies</text>
+<text x="196" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >6</text>
+<text x="196" y="368" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5B6E62" font-weight="400" text-anchor="start" letter-spacing="0.5" >sub-scores</text>
+<text x="336" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >6</text>
+<text x="336" y="368" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5B6E62" font-weight="400" text-anchor="start" letter-spacing="0.5" >alert types</text>
+<text x="476" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#EEF3EA" font-weight="700" text-anchor="start" letter-spacing="0" >144</text>
+<text x="476" y="368" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5B6E62" font-weight="400" text-anchor="start" letter-spacing="0.5" >backend tests</text>
+<circle class="pulse" cx="62" cy="410" r="4.5" fill="#A6E35A"/>
+<text x="76" y="414" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="1.4" >DJANGO  ·  REACT 19  ·  POSTGRES  ·  ENGLISH + اردو</text>
+<g><polygon points="656.1,294.9 870.0,418.4 870.0,403.8 656.1,280.3" fill="#1E2A18" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="1083.9,294.9 870.0,418.4 870.0,403.8 1083.9,280.3" fill="#151E11" stroke="#000" stroke-opacity="0.4" stroke-width="1"/><polygon points="870.0,156.8 1083.9,280.3 870.0,403.8 656.1,280.3" fill="#2A3B22" stroke="#000" stroke-opacity="0.4" stroke-width="1"/></g>
+<g><polygon points="832.2,201.0 870.0,222.8 870.0,214.5 832.2,192.7" fill="#ADABA4" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="907.8,201.0 870.0,222.8 870.0,214.5 907.8,192.7" fill="#7D7B76" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="870.0,170.8 907.8,192.7 870.0,214.5 832.2,192.7" fill="#F1EEE4" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="876.8" y1="177.9" x2="844.3" y2="196.6" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="886.2" y1="183.3" x2="853.8" y2="202.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="895.7" y1="188.8" x2="863.2" y2="207.5" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="787.1,227.0 825.0,248.8 825.0,232.7 787.1,210.9" fill="#A68D40" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="862.8,227.0 825.0,248.8 825.0,232.7 862.8,210.9" fill="#78662E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="825.0,189.0 862.8,210.9 825.0,232.7 787.1,210.9" fill="#E7C55A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="831.7" y1="196.1" x2="799.3" y2="214.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="841.2" y1="201.5" x2="808.8" y2="220.2" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="850.6" y1="207.0" x2="818.2" y2="225.7" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="877.2,227.0 915.0,248.8 915.0,232.7 877.2,210.9" fill="#A68D40" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="952.9,227.0 915.0,248.8 915.0,232.7 952.9,210.9" fill="#78662E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="915.0,189.0 952.9,210.9 915.0,232.7 877.2,210.9" fill="#E7C55A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="921.8" y1="196.1" x2="889.4" y2="214.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="931.2" y1="201.5" x2="898.8" y2="220.2" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="940.7" y1="207.0" x2="908.3" y2="225.7" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="742.1,253.0 779.9,274.8 779.9,261.3 742.1,239.5" fill="#2D774D" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="817.8,253.0 779.9,274.8 779.9,261.3 817.8,239.5" fill="#205637" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="779.9,217.6 817.8,239.5 779.9,261.3 742.1,239.5" fill="#3FA66B" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="786.7" y1="224.7" x2="754.3" y2="243.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="796.1" y1="230.1" x2="763.7" y2="248.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="805.6" y1="235.6" x2="773.2" y2="254.3" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="832.2,253.0 870.0,274.8 870.0,261.3 832.2,239.5" fill="#4F7D36" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="907.8,253.0 870.0,274.8 870.0,261.3 907.8,239.5" fill="#395A27" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="870.0,217.6 907.8,239.5 870.0,261.3 832.2,239.5" fill="#6FAE4C" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="876.8" y1="224.7" x2="844.3" y2="243.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="886.2" y1="230.1" x2="853.8" y2="248.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="895.7" y1="235.6" x2="863.2" y2="254.3" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="922.2,253.0 960.1,274.8 960.1,261.3 922.2,239.5" fill="#44894C" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="997.9,253.0 960.1,274.8 960.1,261.3 997.9,239.5" fill="#316337" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="960.1,217.6 997.9,239.5 960.1,261.3 922.2,239.5" fill="#5FBF6A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="966.8" y1="224.7" x2="934.4" y2="243.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="976.3" y1="230.1" x2="943.9" y2="248.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="985.7" y1="235.6" x2="953.3" y2="254.3" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="697.1,279.0 734.9,300.8 734.9,289.9 697.1,268.1" fill="#AC7929" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="772.7,279.0 734.9,300.8 734.9,289.9 772.7,268.1" fill="#7C571E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="734.9,246.2 772.7,268.1 734.9,289.9 697.1,268.1" fill="#F0A93A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="741.7" y1="253.3" x2="709.2" y2="272.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="751.1" y1="258.7" x2="718.7" y2="277.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="760.6" y1="264.2" x2="728.1" y2="282.9" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="787.1,279.0 825.0,300.8 825.0,289.9 787.1,268.1" fill="#44894C" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="862.8,279.0 825.0,300.8 825.0,289.9 862.8,268.1" fill="#316337" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="825.0,246.2 862.8,268.1 825.0,289.9 787.1,268.1" fill="#5FBF6A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="831.7" y1="253.3" x2="799.3" y2="272.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="841.2" y1="258.7" x2="808.8" y2="277.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="850.6" y1="264.2" x2="818.2" y2="282.9" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="877.2,279.0 915.0,300.8 915.0,289.9 877.2,268.1" fill="#ADABA4" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="952.9,279.0 915.0,300.8 915.0,289.9 952.9,268.1" fill="#7D7B76" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="915.0,246.2 952.9,268.1 915.0,289.9 877.2,268.1" fill="#F1EEE4" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="921.8" y1="253.3" x2="889.4" y2="272.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="931.2" y1="258.7" x2="898.8" y2="277.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="940.7" y1="264.2" x2="908.3" y2="282.9" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="967.3,279.0 1005.1,300.8 1005.1,297.7 967.3,275.9" fill="#573A25" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="1042.9,279.0 1005.1,300.8 1005.1,297.7 1042.9,275.9" fill="#3F2A1B" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="1005.1,254.0 1042.9,275.9 1005.1,297.7 967.3,275.9" fill="#7A5134" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<g><polygon points="742.1,305.0 779.9,326.8 779.9,318.5 742.1,296.7" fill="#64923E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="817.8,305.0 779.9,326.8 779.9,318.5 817.8,296.7" fill="#48692D" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="779.9,274.8 817.8,296.7 779.9,318.5 742.1,296.7" fill="#8CCB57" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="786.7" y1="281.9" x2="754.3" y2="300.6" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="796.1" y1="287.3" x2="763.7" y2="306.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="805.6" y1="292.8" x2="773.2" y2="311.5" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="832.2,305.0 870.0,326.8 870.0,318.5 832.2,296.7" fill="#A68D40" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="907.8,305.0 870.0,326.8 870.0,318.5 907.8,296.7" fill="#78662E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="870.0,274.8 907.8,296.7 870.0,318.5 832.2,296.7" fill="#E7C55A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="876.8" y1="281.9" x2="844.3" y2="300.6" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="886.2" y1="287.3" x2="853.8" y2="306.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="895.7" y1="292.8" x2="863.2" y2="311.5" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="922.2,305.0 960.1,326.8 960.1,318.5 922.2,296.7" fill="#A68D40" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="997.9,305.0 960.1,326.8 960.1,318.5 997.9,296.7" fill="#78662E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="960.1,274.8 997.9,296.7 960.1,318.5 922.2,296.7" fill="#E7C55A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="966.8" y1="281.9" x2="934.4" y2="300.6" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="976.3" y1="287.3" x2="943.9" y2="306.0" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="985.7" y1="292.8" x2="953.3" y2="311.5" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="787.1,331.0 825.0,352.8 825.0,336.7 787.1,314.9" fill="#9C8357" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="862.8,331.0 825.0,352.8 825.0,336.7 862.8,314.9" fill="#705F3F" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="825.0,293.0 862.8,314.9 825.0,336.7 787.1,314.9" fill="#D9B77A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="831.7" y1="300.1" x2="799.3" y2="318.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="841.2" y1="305.5" x2="808.8" y2="324.2" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="850.6" y1="311.0" x2="818.2" y2="329.7" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="877.2,331.0 915.0,352.8 915.0,336.7 877.2,314.9" fill="#90552B" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="952.9,331.0 915.0,352.8 915.0,336.7 952.9,314.9" fill="#683D1F" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="915.0,293.0 952.9,314.9 915.0,336.7 877.2,314.9" fill="#C9773D" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="921.8" y1="300.1" x2="889.4" y2="318.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="931.2" y1="305.5" x2="898.8" y2="324.2" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="940.7" y1="311.0" x2="908.3" y2="329.7" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<g><polygon points="832.2,357.0 870.0,378.8 870.0,365.3 832.2,343.5" fill="#A68D40" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="907.8,357.0 870.0,378.8 870.0,365.3 907.8,343.5" fill="#78662E" stroke="#000" stroke-opacity="0.35" stroke-width="1"/><polygon points="870.0,321.6 907.8,343.5 870.0,365.3 832.2,343.5" fill="#E7C55A" stroke="#000" stroke-opacity="0.35" stroke-width="1"/></g>
+<line x1="876.8" y1="328.7" x2="844.3" y2="347.4" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="886.2" y1="334.1" x2="853.8" y2="352.8" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<line x1="895.7" y1="339.6" x2="863.2" y2="358.3" stroke="#000" stroke-opacity="0.18" stroke-width="1.2"/>
+<polygon points="915.0,237.9 958.3,262.9 915.0,287.8 871.8,262.9" fill="none" stroke="#A6E35A" stroke-width="2.5" class="pulse" filter="url(#glow)"/>
+<g class="float"><path d="M915.0 256.9 c-14 -18 -20 -26 -20 -36 a20 20 0 0 1 40 0 c0 10 -6 18 -20 36z" fill="#A6E35A" stroke="#0B1A0F" stroke-width="2"/><circle cx="915.0" cy="218.9" r="7" fill="#0B1A0F"/></g>
+<line class="beam" x1="1080" y1="86" x2="870.0" y2="185.4" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1.4"/>
+<line class="beam" x1="1080" y1="86" x2="1005.1" y2="263.4" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1.4"/>
+<line class="beam" x1="1080" y1="86" x2="915.0" y2="263.4" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1.4"/>
+<line class="beam" x1="1080" y1="86" x2="734.9" y2="263.4" stroke="#5CC8F0" stroke-opacity="0.55" stroke-width="1.4"/>
+<g class="float" transform="translate(1080 70)">
+<rect x="-58" y="-9" width="38" height="18" rx="2" fill="#5CC8F0" fill-opacity="0.25" stroke="#5CC8F0" stroke-opacity="0.8"/>
+<rect x="20" y="-9" width="38" height="18" rx="2" fill="#5CC8F0" fill-opacity="0.25" stroke="#5CC8F0" stroke-opacity="0.8"/>
+<path d="M-58 0H58" stroke="#5CC8F0" stroke-opacity="0.5"/>
+<rect x="-14" y="-14" width="28" height="28" rx="4" fill="#DDE6EC" stroke="#0B1A0F" stroke-width="1.5"/>
+<rect x="-14" y="-14" width="14" height="28" rx="2" fill="#000" fill-opacity="0.18"/>
+<circle cx="0" cy="18" r="5" fill="#5CC8F0" filter="url(#glow)"/>
+</g>
+<text x="1080" y="44" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#5CC8F0" font-weight="400" text-anchor="middle" letter-spacing="1.6" >ORBITAL DATA</text>
+<rect x="760" y="409" width="10" height="10" rx="2" fill="#E7C55A"/>
+<text x="775" y="418" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >wheat</text>
+<rect x="831" y="409" width="10" height="10" rx="2" fill="#F1EEE4"/>
+<text x="846" y="418" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >cotton</text>
+<rect x="909" y="409" width="10" height="10" rx="2" fill="#5FBF6A"/>
+<text x="924" y="418" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >rice</text>
+<rect x="973" y="409" width="10" height="10" rx="2" fill="#6FAE4C"/>
+<text x="988" y="418" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >legume</text>
+<rect x="1051" y="409" width="10" height="10" rx="2" fill="#7A5134"/>
+<text x="1066" y="418" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9DB0A3" font-weight="400" text-anchor="start" letter-spacing="0" >bare soil</text>
+</svg>
