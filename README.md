@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://fieldshift-virid.vercel.app/"><b>Live demo</b></a> ·
   <a href="#what-it-does"><b>What it does</b></a> ·
+  <a href="#see-it-in-action"><b>Screenshots</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
   <a href="#architecture"><b>Architecture</b></a> ·
   <a href="#run-it-locally"><b>Run it locally</b></a> ·
@@ -41,6 +42,20 @@ Climate change is shifting when rain falls, how hot summers get and how long soi
 Every number traces back to NASA data, and every result says how confident it is.
 
 > Built for **NASA Space Apps Challenge 2026 · Challenge 06, "Field Shift: Adapting Farms with NASA Data"**.
+
+## See it in action
+
+<p align="center">
+  <a href="https://fieldshift-virid.vercel.app/"><img src="docs/readme/screens/dashboard.png" width="100%" alt="AgroShift AI dashboard: a greeting card with a three-step progress bar (Location, Farm details, Results), summary tiles for farm location, best strategy, potential gain and data status, and a sidebar with Overview, Analysis, What-If, Weather and AI Assistant." /></a>
+</p>
+
+| 1 · Pick a field | 2 · Read the evidence |
+|:-:|:-:|
+| <img src="docs/readme/screens/pick-a-field.png" alt="Satellite map with the Punjab (Faisalabad) pin selected next to the farm details form: area, current crop cotton, limited irrigation and the Save water priority." /> | <img src="docs/readme/screens/ai-explanation.png" alt="Why this recommendation panel with an AI explanation in English, Urdu, Sindhi or Punjabi. Each point is tagged Observed and cites NASA POWER, followed by what you can do and what to check with a local expert." /> |
+| **3 · See the risks** | **4 · Compare three rotations** |
+| <img src="docs/readme/screens/risk-alerts.png" alt="Risk alert cards for the current rotation from 2006 to 2025 history: Critical heat in July and August for cotton at flowering, High heat and a 111 mm water deficit in March for wheat, each with what to do." /> | <img src="docs/readme/screens/compare-strategies.png" alt="Three strategy cards for Punjab: Current Rotation 59, Water Saver 61 marked best fit, Soil Builder 61, each with crop sequence in English and Urdu, climate suitability, water requirement and irrigation gap, soil improvement, nitrogen fixing and pest risk." /> |
+
+<sub>Real output for the Punjab (Faisalabad) pin with cotton, limited irrigation and "Save water" selected.</sub>
 
 ## How it works
 
