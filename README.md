@@ -12,6 +12,11 @@
 </p>
 
 <p align="center">
+  <a href="https://fieldshift-virid.vercel.app/"><img alt="Open the live demo" src="https://img.shields.io/badge/▶_Live_demo-fieldshift--virid.vercel.app-A6E35A?style=for-the-badge&logo=vercel&logoColor=black&labelColor=0C1A14" /></a>
+</p>
+
+<p align="center">
+  <a href="https://fieldshift-virid.vercel.app/"><b>Live demo</b></a> ·
   <a href="#what-it-does"><b>What it does</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
   <a href="#architecture"><b>Architecture</b></a> ·
@@ -127,6 +132,8 @@ Each alert names the trigger value, the threshold, the crop stage and a preventi
 | **Deploy** | Vercel (client) · Render Blueprint (`render.yaml`) · Neon Postgres |
 
 ## Run it locally
+
+> Just want to try it? Open the **[live demo](https://fieldshift-virid.vercel.app/)**. No sign-up is needed.
 
 **Requirements:** Python 3.12, Node 20+, PostgreSQL 15+.
 
