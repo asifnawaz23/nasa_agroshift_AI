@@ -237,7 +237,8 @@ export default function FarmMap({ onLocationSelect }) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       {/* Map with floating controls */}
-      <div className="relative h-[460px] sm:h-[520px]">
+      {/* @container: the controls below adapt to the MAP's width (it is narrow beside the form) */}
+      <div className="@container relative h-[460px] sm:h-[520px]">
         <MapContainer
           center={currentPosition}
           zoom={5}
@@ -263,7 +264,8 @@ export default function FarmMap({ onLocationSelect }) {
         </MapContainer>
 
         {/* ---- Search (top-left) ---- */}
-        <div className="absolute top-3 left-3 right-3 sm:right-auto sm:w-[380px] z-[1000]">
+        {/* Narrow map: full-width search. Wide map (≥ 36rem): fixed width, controls on the right */}
+        <div className="absolute top-3 left-3 right-3 @xl:right-auto @xl:w-[380px] z-[1000]">
           <form
             onSubmit={searchLocation}
             className="flex items-center gap-1 p-1.5 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg ring-1 ring-black/5"
@@ -339,8 +341,10 @@ export default function FarmMap({ onLocationSelect }) {
         </div>
 
         {/* ---- Layer switch + GPS (top-right) ---- */}
-        <div className="absolute top-16 sm:top-3 right-3 z-[1000] flex flex-col items-end gap-2">
-          <div className="flex p-1 bg-white/90 backdrop-blur-md rounded-xl shadow-lg ring-1 ring-black/5">
+        {/* pointer-events-none on the wrapper: its empty area never blocks the search or ⭐ buttons */}
+        {/* Narrow map: bottom-right above the zoom buttons. Wide map: top-right */}
+        <div className="absolute bottom-24 @xl:bottom-auto @xl:top-3 right-3 z-[1000] flex flex-col items-end gap-2 pointer-events-none">
+          <div className="pointer-events-auto flex p-1 bg-white/90 backdrop-blur-md rounded-xl shadow-lg ring-1 ring-black/5">
             {Object.entries(MAP_LAYERS).map(([key, l]) => (
               <button
                 key={key}
@@ -365,7 +369,7 @@ export default function FarmMap({ onLocationSelect }) {
             disabled={locating}
             title={locating ? "Finding your location…" : "Use my current location"}
             aria-label="Use my current location"
-            className="flex items-center justify-center w-11 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg ring-1 ring-black/5 text-green-700 hover:bg-green-50 disabled:opacity-50 transition"
+            className="pointer-events-auto flex items-center justify-center w-11 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg ring-1 ring-black/5 text-green-700 hover:bg-green-50 disabled:opacity-50 transition"
           >
             <svg viewBox="0 0 24 24" className={`w-5 h-5 ${locating ? "animate-spin" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3.5" />
