@@ -1,0 +1,10 @@
+@"
+backend
+demo-video
+docs
+tools
+.git
+**/node_modules
+**/.venv
+**/venv
+"@ | Set-Content -Encoding utf8 .vercelignore

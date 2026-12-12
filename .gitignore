@@ -60,4 +60,4 @@ backend/.cache/
 .vscode/
 *.exe
 
-.vercel
+.vercel/
