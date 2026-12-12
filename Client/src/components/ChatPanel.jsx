@@ -8,11 +8,12 @@ import {
 } from '../services/api';
 import { CHAT_LANGUAGES, detectLanguage } from '../utils/language';
 import { useVoice } from '../hooks/useVoice';
+import Icon from './ui/Icon';
 
 /*
   Farm assistant chat (POST /api/chat/) with voice.
   - Replies in the language you write in (Auto), or the one you pick.
-  - 🎤 speak your question; 🔊 hear the answer (browser Web Speech API).
+  - Microphone: speak your question; speaker: hear the answer (browser Web Speech API).
   Props:
     analysis – latest analysis (or null) so answers can use it
 */
@@ -28,7 +29,7 @@ const WELCOME = {
   from: 'bot',
   lang: 'en',
   welcome: true,
-  text: "Hi! Ask me about a crop or your farm's analysis — in English, اردو, سنڌي or پنجابی. You can also tap 🎤 and speak.",
+  text: "Hello. Ask about crops, soil, water or your farm's analysis, in English, اردو, سنڌي or پنجابی. You can also use the microphone to speak.",
 };
 
 export default function ChatPanel({ analysis }) {
@@ -152,7 +153,7 @@ export default function ChatPanel({ analysis }) {
       // The reply's position: current messages + the question just added
       if (voiceReplies) speakReply(reply, lang, messages.length + 1);
     } catch (err) {
-      setMessages((m) => [...m, { from: 'bot', text: `⚠️ ${err.message}`, error: true, lang: 'en' }]);
+      setMessages((m) => [...m, { from: 'bot', text: err.message, error: true, lang: 'en' }]);
     } finally {
       setSending(false);
     }
@@ -173,28 +174,29 @@ export default function ChatPanel({ analysis }) {
   };
 
   return (
-    <div className="relative bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+    <div className="relative bg-white border border-slate-200 rounded-xl overflow-hidden">
       {/* Saved chats bar (logged-in users) */}
       {isLoggedIn && (
-        <div className="flex items-center justify-between gap-3 px-5 py-2.5 bg-slate-50 border-b border-slate-100">
-          <p className="text-xs text-slate-500 truncate">
-            {conversationId ? '💾 Saved to your history' : 'New conversation'}
+        <div className="flex items-center justify-between gap-3 px-5 py-2.5 bg-slate-50 border-b border-slate-200">
+          <p className="flex items-center gap-1.5 text-xs text-slate-500 truncate">
+            {conversationId && <Icon name="save" className="w-3.5 h-3.5" />}
+            {conversationId ? 'Saved to your history' : 'New conversation'}
           </p>
           <div className="flex gap-2 shrink-0">
             <button
               type="button"
               onClick={newChat}
-              className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
             >
-              + New chat
+              <Icon name="plus" className="w-3.5 h-3.5" /> New chat
             </button>
             <button
               type="button"
               onClick={() => (historyOpen ? setHistoryOpen(false) : openHistory())}
               aria-expanded={historyOpen}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-green-600 rounded-lg hover:bg-green-700"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
             >
-              🕘 History
+              <Icon name="history" className="w-3.5 h-3.5" /> History
             </button>
           </div>
         </div>
@@ -211,7 +213,7 @@ export default function ChatPanel({ analysis }) {
               className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
               aria-label="Close history"
             >
-              ✕
+              <Icon name="x" className="w-4 h-4" />
             </button>
           </div>
 
@@ -227,8 +229,8 @@ export default function ChatPanel({ analysis }) {
               {conversations.map((c) => (
                 <li
                   key={c.id}
-                  className={`flex items-center gap-2 px-5 py-3 hover:bg-green-50 ${
-                    c.id === conversationId ? 'bg-green-50/70' : ''
+                  className={`flex items-center gap-2 px-5 py-3 hover:bg-slate-50 ${
+                    c.id === conversationId ? 'bg-emerald-50/60' : ''
                   }`}
                 >
                   <button
@@ -250,7 +252,7 @@ export default function ChatPanel({ analysis }) {
                     aria-label={`Delete conversation: ${c.title}`}
                     title="Delete"
                   >
-                    🗑
+                    <Icon name="trash" className="w-4 h-4" />
                   </button>
                 </li>
               ))}
@@ -261,7 +263,7 @@ export default function ChatPanel({ analysis }) {
 
       {/* Toolbar: language + voice replies */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-slate-100">
-        <div className="flex flex-wrap p-1 bg-slate-100 rounded-xl" role="group" aria-label="Reply language">
+        <div className="flex flex-wrap p-1 bg-slate-100 rounded-lg" role="group" aria-label="Reply language">
           {[['auto', 'Auto'], ...Object.entries(CHAT_LANGUAGES).map(([k, v]) => [k, v.label])].map(
             ([code, label]) => (
               <button
@@ -269,8 +271,8 @@ export default function ChatPanel({ analysis }) {
                 type="button"
                 onClick={() => setLangMode(code)}
                 aria-pressed={langMode === code}
-                className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
-                  langMode === code ? 'bg-white text-green-800 shadow' : 'text-slate-600 hover:text-slate-900'
+                className={`px-3 py-1 text-xs font-medium rounded-md transition ${
+                  langMode === code ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
                 title={code === 'auto' ? 'Reply in the language you write in' : undefined}
               >
@@ -289,27 +291,27 @@ export default function ChatPanel({ analysis }) {
                 setVoiceReplies(e.target.checked);
                 if (!e.target.checked) voice.stopSpeaking();
               }}
-              className="w-4 h-4 accent-green-600"
+              className="w-4 h-4 accent-emerald-700"
             />
-            🔊 Read replies aloud
+            Read replies aloud
           </label>
         )}
       </div>
 
       {/* Messages */}
-      <div ref={listRef} className="h-80 overflow-y-auto p-5 space-y-3 bg-slate-50/60">
+      <div ref={listRef} className="h-80 overflow-y-auto p-5 space-y-3 bg-slate-50">
         {messages.map((m, i) => {
           const rtl = CHAT_LANGUAGES[m.lang]?.rtl;
           return (
             <div key={i} className={`flex items-end gap-1.5 ${m.from === 'me' ? 'justify-end' : 'justify-start'}`}>
               <div
                 dir="auto"
-                className={`max-w-[80%] px-4 py-2.5 rounded-2xl ${rtl ? 'text-base leading-loose' : 'text-sm leading-relaxed'} ${
+                className={`max-w-[80%] px-4 py-2.5 rounded-lg ${rtl ? 'text-base leading-loose' : 'text-sm leading-relaxed'} ${
                   m.from === 'me'
-                    ? 'bg-green-600 text-white rounded-br-md'
+                    ? 'bg-emerald-800 text-white'
                     : m.error
-                      ? 'bg-red-50 text-red-700 border border-red-200 rounded-bl-md'
-                      : 'bg-white text-slate-800 border border-slate-200 rounded-bl-md'
+                      ? 'bg-red-50 text-red-700 border border-red-200'
+                      : 'bg-white text-slate-800 border border-slate-200'
                 }`}
               >
                 {m.text}
@@ -322,13 +324,13 @@ export default function ChatPanel({ analysis }) {
                   onClick={() =>
                     voice.speakingId === i ? voice.stopSpeaking() : speakReply(m.text, m.lang, i)
                   }
-                  className={`shrink-0 p-1.5 rounded-lg text-sm transition ${
-                    voice.speakingId === i ? 'bg-green-100 text-green-700' : 'text-slate-400 hover:text-green-700 hover:bg-green-50'
+                  className={`shrink-0 p-1.5 rounded-md transition ${
+                    voice.speakingId === i ? 'bg-emerald-50 text-emerald-700' : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
                   }`}
                   aria-label={voice.speakingId === i ? 'Stop reading' : 'Read aloud'}
                   title={voice.speakingId === i ? 'Stop' : 'Read aloud'}
                 >
-                  {voice.speakingId === i ? '⏹' : '🔊'}
+                  <Icon name={voice.speakingId === i ? 'stop' : 'speaker'} className="w-4 h-4" />
                 </button>
               )}
             </div>
@@ -336,7 +338,7 @@ export default function ChatPanel({ analysis }) {
         })}
         {sending && (
           <div className="flex justify-start">
-            <div className="px-4 py-2.5 rounded-2xl rounded-bl-md bg-white border border-slate-200 text-sm text-slate-400">
+            <div className="px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-400">
               Typing…
             </div>
           </div>
@@ -345,7 +347,7 @@ export default function ChatPanel({ analysis }) {
 
       {/* Voice / permission notices */}
       {notice && (
-        <p className="mx-5 mt-3 px-3 py-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg" role="status">
+        <p className="mx-5 mt-3 px-3 py-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md" role="status">
           {notice}
         </p>
       )}
@@ -359,7 +361,7 @@ export default function ChatPanel({ analysis }) {
             dir="auto"
             onClick={() => send(s)}
             disabled={sending}
-            className="px-3 py-1.5 text-xs font-medium text-green-800 bg-green-50 border border-green-200 rounded-full hover:bg-green-100 disabled:opacity-50"
+            className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 disabled:opacity-50"
           >
             {s}
           </button>
@@ -372,22 +374,22 @@ export default function ChatPanel({ analysis }) {
           e.preventDefault();
           send(input);
         }}
-        className="flex gap-2 p-4"
+        className="flex gap-2 p-4 border-t border-slate-100 mt-3"
       >
         {voice.canListen && (
           <button
             type="button"
             onClick={toggleMic}
             disabled={sending}
-            className={`relative shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border transition ${
+            className={`relative shrink-0 w-10 h-10 flex items-center justify-center rounded-md border transition ${
               voice.listening
-                ? 'bg-red-500 border-red-500 text-white'
-                : 'bg-white border-slate-300 text-slate-600 hover:text-green-700 hover:border-green-500'
+                ? 'bg-red-600 border-red-600 text-white'
+                : 'bg-white border-slate-300 text-slate-600 hover:text-slate-900 hover:border-slate-400'
             } disabled:opacity-50`}
             aria-label={voice.listening ? 'Stop listening' : `Speak (${CHAT_LANGUAGES[micLang].label})`}
             title={voice.listening ? 'Stop listening' : `Speak — listening in ${CHAT_LANGUAGES[micLang].label}`}
           >
-            {voice.listening && <span className="absolute inset-0 rounded-xl bg-red-400 animate-ping opacity-40" />}
+            {voice.listening && <span className="absolute inset-0 rounded-md bg-red-400 animate-ping opacity-30" />}
             <svg viewBox="0 0 24 24" className="relative w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="9" y="3" width="6" height="11" rx="3" />
               <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
@@ -398,14 +400,14 @@ export default function ChatPanel({ analysis }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           dir="auto"
-          placeholder={voice.listening ? 'Listening… speak now' : 'Ask a question… / سوال لکھیں…'}
+          placeholder={voice.listening ? 'Listening…' : 'Type your question… / سوال لکھیں…'}
           aria-label="Chat message"
-          className="flex-1 min-w-0 px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+          className="flex-1 min-w-0 px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
         />
         <button
           type="submit"
           disabled={sending || !input.trim()}
-          className="px-5 py-2.5 text-sm font-semibold text-white bg-green-600 rounded-xl hover:bg-green-700 disabled:opacity-50"
+          className="px-5 py-2 text-sm font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800 disabled:opacity-50"
         >
           Send
         </button>

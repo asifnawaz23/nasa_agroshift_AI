@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import Icon from './ui/Icon';
 
 /*
   Weather for the farm picked on the map: current conditions + a week of daily data.
@@ -11,24 +12,24 @@ import { useEffect, useMemo, useState } from 'react';
 */
 
 const API = 'https://api.open-meteo.com/v1/forecast';
-const COLORS = { max: '#eb6834', min: '#2a78d6', rain: '#2a78d6', grid: '#e5e7eb', axis: '#6b7280' };
+const COLORS = { max: '#c2410c', min: '#2563eb', rain: '#2563eb', grid: '#e5e7eb', axis: '#6b7280' };
 
-// WMO weather codes -> short text + emoji (Open-Meteo docs)
+// WMO weather codes -> short text + icon name (Open-Meteo docs)
 const WMO = {
-  0: ['Clear sky', '☀️'], 1: ['Mainly clear', '🌤️'], 2: ['Partly cloudy', '⛅'], 3: ['Overcast', '☁️'],
-  45: ['Fog', '🌫️'], 48: ['Freezing fog', '🌫️'],
-  51: ['Light drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy drizzle', '🌧️'],
-  56: ['Freezing drizzle', '🌧️'], 57: ['Freezing drizzle', '🌧️'],
-  61: ['Light rain', '🌦️'], 63: ['Rain', '🌧️'], 65: ['Heavy rain', '🌧️'],
-  66: ['Freezing rain', '🌧️'], 67: ['Freezing rain', '🌧️'],
-  71: ['Light snow', '🌨️'], 73: ['Snow', '🌨️'], 75: ['Heavy snow', '❄️'], 77: ['Snow grains', '🌨️'],
-  80: ['Light showers', '🌦️'], 81: ['Showers', '🌧️'], 82: ['Heavy showers', '⛈️'],
-  85: ['Snow showers', '🌨️'], 86: ['Snow showers', '🌨️'],
-  95: ['Thunderstorm', '⛈️'], 96: ['Thunderstorm, hail', '⛈️'], 99: ['Thunderstorm, hail', '⛈️'],
+  0: ['Clear sky', 'sun'], 1: ['Mainly clear', 'sun'], 2: ['Partly cloudy', 'cloudSun'], 3: ['Overcast', 'cloud'],
+  45: ['Fog', 'fog'], 48: ['Freezing fog', 'fog'],
+  51: ['Light drizzle', 'rain'], 53: ['Drizzle', 'rain'], 55: ['Heavy drizzle', 'rain'],
+  56: ['Freezing drizzle', 'rain'], 57: ['Freezing drizzle', 'rain'],
+  61: ['Light rain', 'rain'], 63: ['Rain', 'rain'], 65: ['Heavy rain', 'rain'],
+  66: ['Freezing rain', 'rain'], 67: ['Freezing rain', 'rain'],
+  71: ['Light snow', 'snow'], 73: ['Snow', 'snow'], 75: ['Heavy snow', 'snow'], 77: ['Snow grains', 'snow'],
+  80: ['Light showers', 'rain'], 81: ['Showers', 'rain'], 82: ['Heavy showers', 'storm'],
+  85: ['Snow showers', 'snow'], 86: ['Snow showers', 'snow'],
+  95: ['Thunderstorm', 'storm'], 96: ['Thunderstorm, hail', 'storm'], 99: ['Thunderstorm, hail', 'storm'],
 };
 const describe = (code, isDay = 1) => {
-  const [text, icon] = WMO[code] ?? ['Unknown', '🌡️'];
-  return [text, code <= 1 && !isDay ? '🌙' : icon];
+  const [text, icon] = WMO[code] ?? ['Unknown', 'thermometer'];
+  return [text, code <= 1 && !isDay ? 'moon' : icon];
 };
 
 const round = (v, d = 0) => (v == null || Number.isNaN(v) ? '—' : Number(v).toFixed(d));
@@ -184,9 +185,9 @@ function RainChart({ days, showChance }) {
 
 function Stat({ label, value }) {
   return (
-    <div className="px-3 py-2 rounded-xl bg-white/70 border border-sky-100">
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-0.5 text-sm font-bold text-slate-900 tabular-nums">{value}</p>
+    <div className="px-3 py-2 rounded-md bg-slate-50 border border-slate-200">
+      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="mt-0.5 text-sm font-semibold text-slate-900 tabular-nums">{value}</p>
     </div>
   );
 }
@@ -238,22 +239,22 @@ export default function WeatherPanel({ location }) {
 
   if (!location) {
     return (
-      <div className="p-5 rounded-2xl bg-white border border-slate-200 text-sm text-slate-500">
-        Pick your farm on the map to see its current weather and the week ahead.
+      <div className="p-5 rounded-xl bg-white border border-slate-200 text-sm text-slate-500">
+        Select your farm on the map to see current weather and the 7-day forecast.
       </div>
     );
   }
   if (!ready) {
     return (
-      <div className="flex items-center gap-3 p-5 rounded-2xl bg-sky-50 border border-sky-200 text-sm text-sky-800">
-        <span className="w-4 h-4 rounded-full border-2 border-sky-600 border-t-transparent animate-spin" />
+      <div className="flex items-center gap-3 p-5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700">
+        <span className="w-4 h-4 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
         Loading the weather for {location.placeName?.split(',')[0] || 'your farm'}…
       </div>
     );
   }
   if (state.error || !state.data) {
     return (
-      <div className="p-5 rounded-2xl bg-red-50 border border-red-200 text-sm text-red-700" role="alert">
+      <div className="p-5 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700" role="alert">
         Weather could not be loaded ({state.error}). Check your internet connection and pick the location again.
       </div>
     );
@@ -274,15 +275,15 @@ export default function WeatherPanel({ location }) {
   return (
     <div className="space-y-5">
       {/* Current weather */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-sky-50 via-white to-emerald-50 border border-sky-200 shadow-sm">
+      <div className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-sky-700">Weather now</p>
-            <p className="mt-1 text-sm font-semibold text-slate-700">{location.placeName?.split(',').slice(0, 2).join(',')}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Current conditions</p>
+            <p className="mt-1 text-sm font-medium text-slate-700">{location.placeName?.split(',').slice(0, 2).join(',')}</p>
             <div className="mt-2 flex items-center gap-3">
-              <span className="text-5xl" aria-hidden="true">{curIcon}</span>
+              <Icon name={curIcon} className="w-12 h-12 text-slate-500" strokeWidth={1.4} />
               <div>
-                <p className="text-4xl font-extrabold text-slate-900 tabular-nums">{round(cur.temperature_2m, 1)}°C</p>
+                <p className="text-4xl font-semibold text-slate-900 tabular-nums">{round(cur.temperature_2m, 1)}°C</p>
                 <p className="text-sm text-slate-600">{curText} · feels like {round(cur.apparent_temperature, 1)}°C</p>
               </div>
             </div>
@@ -300,18 +301,18 @@ export default function WeatherPanel({ location }) {
       </div>
 
       {/* Week selector + summary */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+      <div className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex p-1 rounded-xl bg-slate-100" role="group" aria-label="Which week">
+          <div className="flex p-1 rounded-lg bg-slate-100" role="group" aria-label="Which week">
             {[['next', 'Next 7 days'], ['past', 'Last 7 days']].map(([key, label]) => (
               <button key={key} type="button" onClick={() => setRange(key)} aria-pressed={range === key}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition ${range === key ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition ${range === key ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
                 {label}
               </button>
             ))}
           </div>
           <button type="button" onClick={() => setShowTable((v) => !v)}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">
+            className="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50">
             {showTable ? 'Show charts' : 'Show table'}
           </button>
         </div>
@@ -321,12 +322,12 @@ export default function WeatherPanel({ location }) {
           {week.map((d) => {
             const [text, icon] = describe(d.code);
             return (
-              <div key={d.date} className={`p-2 text-center rounded-xl border ${d.date === today ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200 bg-slate-50'}`} title={text}>
+              <div key={d.date} className={`p-2 text-center rounded-md border ${d.date === today ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 bg-white'}`} title={text}>
                 <p className="text-xs font-semibold text-slate-700">{d.date === today ? 'Today' : weekday(d.date)}</p>
                 <p className="text-[10px] text-slate-500">{dayMonth(d.date)}</p>
-                <p className="my-1 text-2xl" aria-label={text}>{icon}</p>
-                <p className="text-xs font-bold text-slate-900 tabular-nums">{round(d.max)}° <span className="font-normal text-slate-500">{round(d.min)}°</span></p>
-                <p className="text-[11px] text-slate-600 tabular-nums">💧 {round(d.rain, 1)} mm</p>
+                <p className="my-1.5 flex justify-center text-slate-500" aria-label={text}><Icon name={icon} className="w-6 h-6" strokeWidth={1.5} /></p>
+                <p className="text-xs font-semibold text-slate-900 tabular-nums">{round(d.max)}° <span className="font-normal text-slate-500">{round(d.min)}°</span></p>
+                <p className="text-[11px] text-slate-500 tabular-nums">{round(d.rain, 1)} mm</p>
               </div>
             );
           })}
@@ -334,32 +335,32 @@ export default function WeatherPanel({ location }) {
 
         {/* Farm notes from the same thresholds the alerts use */}
         <div className="flex flex-wrap gap-2 text-xs">
-          <span className="px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-700">
-            🌧️ Total rain: <strong className="text-slate-900">{round(total, 1)} mm</strong>
+          <span className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-slate-700">
+            Total rain: <strong className="text-slate-900">{round(total, 1)} mm</strong>
           </span>
           {hot40 > 0 && (
-            <span className="px-2.5 py-1 rounded-full border border-red-200 bg-red-50 text-red-700">
-              🔥 <strong>{hot40}</strong> day{hot40 > 1 ? 's' : ''} at 40 °C or more
+            <span className="px-2.5 py-1 rounded-md border border-red-200 bg-red-50 text-red-700">
+              <strong>{hot40}</strong> day{hot40 > 1 ? 's' : ''} at 40 °C or more
             </span>
           )}
           {hot40 === 0 && hot35 > 0 && (
-            <span className="px-2.5 py-1 rounded-full border border-amber-200 bg-amber-50 text-amber-800">
-              ☀️ <strong>{hot35}</strong> hot day{hot35 > 1 ? 's' : ''} (35 °C or more)
+            <span className="px-2.5 py-1 rounded-md border border-amber-200 bg-amber-50 text-amber-800">
+              <strong>{hot35}</strong> hot day{hot35 > 1 ? 's' : ''} (35 °C or more)
             </span>
           )}
           {frost > 0 && (
-            <span className="px-2.5 py-1 rounded-full border border-sky-200 bg-sky-50 text-sky-800">
-              ❄️ <strong>{frost}</strong> frost night{frost > 1 ? 's' : ''} (0 °C or less)
+            <span className="px-2.5 py-1 rounded-md border border-sky-200 bg-sky-50 text-sky-800">
+              <strong>{frost}</strong> frost night{frost > 1 ? 's' : ''} (0 °C or less)
             </span>
           )}
           {wet > 0 && (
-            <span className="px-2.5 py-1 rounded-full border border-sky-200 bg-sky-50 text-sky-800">
-              ⛈️ <strong>{wet}</strong> heavy-rain day{wet > 1 ? 's' : ''} (10 mm or more)
+            <span className="px-2.5 py-1 rounded-md border border-sky-200 bg-sky-50 text-sky-800">
+              <strong>{wet}</strong> heavy-rain day{wet > 1 ? 's' : ''} (10 mm or more)
             </span>
           )}
           {hot35 === 0 && frost === 0 && wet === 0 && (
-            <span className="px-2.5 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800">
-              ✅ No heat, frost or heavy-rain days {range === 'next' ? 'expected' : 'recorded'}
+            <span className="px-2.5 py-1 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800">
+              No heat, frost or heavy-rain days {range === 'next' ? 'expected' : 'recorded'}
             </span>
           )}
         </div>

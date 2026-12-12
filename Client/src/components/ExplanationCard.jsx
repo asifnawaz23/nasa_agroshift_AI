@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { explainAnalysis } from '../services/api';
+import Icon from './ui/Icon';
 
 /*
   "Why this recommendation" box with a language switch.
@@ -57,32 +58,32 @@ export default function ExplanationCard({ analysis, initial }) {
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200">
+    <div className="p-5 rounded-xl bg-white border border-slate-200 border-l-[3px] border-l-emerald-700">
       {/* Header + language switch */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-2xl" aria-hidden="true">💡</span>
-          <p className="text-sm font-semibold text-emerald-900">Why this recommendation</p>
+          <Icon name="lightbulb" className="w-5 h-5 text-emerald-700" />
+          <p className="text-sm font-semibold text-slate-900">Why this recommendation</p>
           {data && (
             <span
-              className={`px-2 py-0.5 text-[11px] font-semibold rounded-full ${
-                data.ai_used ? 'bg-violet-100 text-violet-800' : 'bg-slate-100 text-slate-600'
+              className={`px-2 py-0.5 text-[11px] font-medium rounded border ${
+                data.ai_used ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200'
               }`}
             >
-              {data.ai_used ? '✨ AI explanation' : 'Basic summary'}
+              {data.ai_used ? 'AI explanation' : 'Basic summary'}
             </span>
           )}
         </div>
 
-        <div className="flex p-1 bg-white rounded-xl border border-emerald-200 shadow-sm" role="group" aria-label="Explanation language">
+        <div className="flex p-1 bg-slate-100 rounded-lg" role="group" aria-label="Explanation language">
           {LANGUAGES.map((l) => (
             <button
               key={l.code}
               type="button"
               onClick={() => switchLanguage(l.code)}
               aria-pressed={lang === l.code}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
-                lang === l.code ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-emerald-800'
+              className={`px-3 py-1 text-xs font-medium rounded-md transition ${
+                lang === l.code ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {l.label}
@@ -105,7 +106,7 @@ export default function ExplanationCard({ analysis, initial }) {
             {data.points.map((p, i) => (
               // dir="auto": an English line inside the Urdu/Sindhi view still reads left-to-right
               <li key={i} dir="auto" className="text-sm text-slate-700">
-                <span className="inline-block px-1.5 py-0.5 me-1.5 text-[10px] font-semibold rounded bg-sky-100 text-sky-800">
+                <span className="inline-block px-1.5 py-0.5 me-1.5 text-[10px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-600">
                   {L[p.type] || p.type}
                 </span>
                 {p.text}
@@ -117,7 +118,7 @@ export default function ExplanationCard({ analysis, initial }) {
 
         {!loading && data?.actions?.length > 0 && (
           <div className="mt-3">
-            <p className="text-xs font-semibold text-emerald-800 uppercase tracking-wide">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
               {L.actions}
             </p>
             <ul dir="auto" className="mt-1 list-disc ps-5 space-y-1 text-sm text-slate-700">
@@ -128,7 +129,7 @@ export default function ExplanationCard({ analysis, initial }) {
 
         {!loading && data?.needs_expert?.length > 0 && (
           <div className="mt-3">
-            <p className="text-xs font-semibold text-amber-800 uppercase tracking-wide">
+            <p className="text-xs font-medium text-amber-800 uppercase tracking-wide">
               {L.expert}
             </p>
             <ul dir="auto" className="mt-1 list-disc ps-5 space-y-1 text-sm text-slate-700">
@@ -140,7 +141,7 @@ export default function ExplanationCard({ analysis, initial }) {
 
       {data && !data.ai_used && lang !== 'en' && (
         <p className="mt-3 text-xs text-slate-500">
-          The AI was busy, so only the summary is translated. Tap the language again to retry the
+          The AI was busy, so only the summary is translated. Select the language again to retry the
           full translation.
         </p>
       )}

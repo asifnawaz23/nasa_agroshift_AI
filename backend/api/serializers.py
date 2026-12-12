@@ -84,6 +84,11 @@ class AnalyzeRequestSerializer(serializers.Serializer):
         required=True,
     )
 
+    # Crop slug from the form ("rice"); used to build current_rotation when it is null.
+    current_crop = serializers.CharField(
+        max_length=80, required=False, allow_blank=True, allow_null=True
+    )
+
     priorities = PrioritiesSerializer()
     constraints = ConstraintsSerializer()
 

@@ -10,6 +10,7 @@ import member3 from '../assets/team/member3.jpeg';
 import member4 from '../assets/team/member4.webp';
 import member5 from '../assets/team/member5.webp';
 import member6 from '../assets/team/member6.webp';
+import Icon from '../components/ui/Icon';
 import './Dashboard.css';
 
 /* ---------- Content (from the team plan: FIELD_SHIFT_TEAM_PLAN.md) ---------- */
@@ -47,8 +48,8 @@ const TEAM = [
 function SectionTitle({ eyebrow, title, text }) {
   return (
     <div className="max-w-2xl">
-      <p className="text-xs font-semibold tracking-[0.18em] text-green-700 uppercase">{eyebrow}</p>
-      <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{title}</h2>
+      <p className="text-xs font-medium tracking-wider text-emerald-700 uppercase">{eyebrow}</p>
+      <h2 className="mt-2 text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
       {text && <p className="mt-2 text-slate-600">{text}</p>}
     </div>
   );
@@ -56,35 +57,33 @@ function SectionTitle({ eyebrow, title, text }) {
 
 function AboutContent({ isLoggedIn }) {
   return (
-    <div className="space-y-16">
+    <div className="space-y-14">
       {/* ---------- Hero ---------- */}
-      <section className="dash-hero dash-rise rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-white shadow-xl shadow-slate-900/20">
-        <div className="dash-orbit" aria-hidden="true" />
-        <div className="dash-globe" aria-hidden="true" />
+      <section className="dash-hero rounded-xl px-6 py-10 sm:px-10 sm:py-12 text-white">
         <div className="relative max-w-2xl">
-          <p className="text-[11px] font-mono tracking-[0.22em] text-sky-300 uppercase">
+          <p className="text-xs font-medium tracking-wider text-emerald-200/80 uppercase">
             NASA Space Apps Challenge 2026
           </p>
-          <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Helping farmers adapt with <span className="dash-gradient-text">NASA Earth data</span>
+          <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
+            Helping farmers adapt with NASA Earth data
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-white/75">
+          <p className="mt-4 text-base text-white/75">
             AgroShift AI turns satellite and climate data into clear, practical crop-rotation advice —
             so every farmer can plan the season ahead with the same data scientists use.
           </p>
-          <p className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold">
-            🏆 Challenge: <span className="text-amber-300">Field Shift — Adapting Farms with NASA Data</span>
+          <p className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-xs font-medium">
+            <Icon name="award" className="w-4 h-4" /> Challenge: <span className="text-white">Field Shift — Adapting Farms with NASA Data</span>
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to={isLoggedIn ? '/' : '/signup'}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-slate-900 bg-gradient-to-b from-amber-200 via-amber-400 to-orange-500 shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_5px_0_#a8621a] active:translate-y-1 active:shadow-[0_1px_0_#a8621a] transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-emerald-950 bg-white hover:bg-emerald-50 transition"
             >
-              {isLoggedIn ? 'Go to my dashboard' : 'Get started free'} <span aria-hidden="true">→</span>
+              {isLoggedIn ? 'Go to dashboard' : 'Get started'} <Icon name="arrowRight" className="w-4 h-4" />
             </Link>
             <a
               href="#about-data"
-              className="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-white/10 border border-white/20 hover:bg-white/15 transition"
+              className="inline-flex items-center px-4 py-2.5 rounded-lg text-sm font-medium text-white border border-white/25 hover:bg-white/10 transition"
             >
               Our data sources
             </a>
@@ -106,11 +105,11 @@ function AboutContent({ isLoggedIn }) {
         <SectionTitle eyebrow="How it works" title="From a dot on the map to a decision" />
         <ol className="grid gap-4 md:grid-cols-4">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-green-500 to-emerald-700 text-white font-bold shadow-md shadow-green-600/30">
-                {i + 1}
+            <li key={s.title} className="relative p-6 bg-white border border-slate-200 rounded-xl">
+              <span className="text-xs font-semibold tabular-nums text-emerald-700">
+                {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-4 font-bold text-slate-900">{s.title}</h3>
+              <h3 className="mt-2 font-semibold text-slate-900">{s.title}</h3>
               <p className="mt-1 text-sm text-slate-600">{s.text}</p>
             </li>
           ))}
@@ -122,8 +121,8 @@ function AboutContent({ isLoggedIn }) {
         <SectionTitle eyebrow="About the data" title="The data behind every answer" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {DATA_SOURCES.filter((d) => d.status === 'used').map((d) => (
-            <div key={d.name} className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
-              <h3 className="font-bold text-slate-900">{d.name}</h3>
+            <div key={d.name} className="p-5 bg-white border border-slate-200 rounded-xl">
+              <h3 className="font-semibold text-slate-900">{d.name}</h3>
               <p className="mt-1 text-sm text-slate-600 leading-relaxed">{d.what}</p>
             </div>
           ))}
@@ -141,7 +140,7 @@ function AboutContent({ isLoggedIn }) {
           {TEAM.map((m) => (
             <figure
               key={m.name}
-              className="dash-card group overflow-hidden bg-white border border-slate-200 rounded-3xl shadow-sm"
+              className="group overflow-hidden bg-white border border-slate-200 rounded-xl"
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-slate-100">
                 {m.photo ? (
@@ -154,7 +153,7 @@ function AboutContent({ isLoggedIn }) {
                       src={m.photo}
                       alt={`${m.name}, ${m.team} developer`}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover"
                       style={{ objectPosition: m.focus ?? '50% 20%' }}
                     />
                   </div>
@@ -163,20 +162,10 @@ function AboutContent({ isLoggedIn }) {
                     {m.name[0]}
                   </span>
                 )}
-                {/* Soft fade so the badge stays readable on any photo */}
-                <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" aria-hidden="true" />
-                <span
-                  className={`absolute left-4 bottom-4 px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase rounded-full text-white shadow ${
-                    m.team === 'Backend'
-                      ? 'bg-gradient-to-r from-sky-500 to-indigo-600'
-                      : 'bg-gradient-to-r from-amber-500 to-green-600'
-                  }`}
-                >
-                  {m.team}
-                </span>
               </div>
-              <figcaption className="p-5">
-                <p className="text-lg font-bold text-slate-900">{m.name}</p>
+              <figcaption className="p-5 border-t border-slate-100">
+                <p className="text-base font-semibold text-slate-900">{m.name}</p>
+                <p className="mt-0.5 text-sm text-slate-500">{m.team} developer</p>
               </figcaption>
             </figure>
           ))}
@@ -228,7 +217,7 @@ export default function About() {
   // Logged in: same app layout as the dashboard
   if (isLoggedIn) {
     return (
-      <div className="min-h-screen flex bg-gradient-to-br from-slate-50 via-white to-emerald-50/40">
+      <div className="min-h-screen flex bg-slate-50">
         <Sidebar
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -250,18 +239,18 @@ export default function About() {
 
   // Visitors: simple top bar
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-white to-emerald-50/40">
-      <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-slate-200/70">
+    <div className="min-h-screen flex flex-col bg-slate-50">
+      <header className="sticky top-0 z-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto flex items-center justify-between h-16 px-4 sm:px-8">
-          <Link to="/" className="flex items-center gap-2.5 font-extrabold text-slate-900">
-            <img src={mainLogo} alt="" className="w-9 h-9 p-1 rounded-xl bg-white object-contain ring-1 ring-slate-200" />
+          <Link to="/" className="flex items-center gap-2.5 font-semibold text-slate-900">
+            <img src={mainLogo} alt="" className="w-9 h-9 p-1 rounded-lg bg-white object-contain ring-1 ring-slate-200" />
             AgroShift AI
           </Link>
           <nav className="flex items-center gap-2">
-            <Link to="/login" className="px-4 py-2 text-sm font-semibold text-slate-700 rounded-xl hover:bg-slate-100">
+            <Link to="/login" className="px-4 py-2 text-sm font-medium text-slate-700 rounded-md hover:bg-slate-100">
               Sign in
             </Link>
-            <Link to="/signup" className="px-4 py-2 text-sm font-semibold text-white bg-green-600 rounded-xl hover:bg-green-700">
+            <Link to="/signup" className="px-4 py-2 text-sm font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800">
               Get started
             </Link>
           </nav>

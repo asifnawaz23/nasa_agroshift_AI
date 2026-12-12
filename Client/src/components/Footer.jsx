@@ -4,7 +4,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-12 border-t border-slate-200 bg-white/60 backdrop-blur">
+    <footer className="mt-12 border-t border-slate-200 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Brand + mission */}
         <div className="flex items-center gap-3">
@@ -21,7 +21,7 @@ export default function Footer() {
               </span>
             </p>
             <p className="text-xs text-slate-400">
-              Built with NASA Earth observation data 🌍🌱
+              Built with NASA Earth observation data
             </p>
           </div>
         </div>

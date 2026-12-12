@@ -23,8 +23,8 @@ function Slider({ id, label, value, min, max, step, unit, onChange }) {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <label htmlFor={id} className="text-sm font-semibold text-slate-800">{label}</label>
-        <span className={`text-sm font-bold tabular-nums ${value === 0 ? 'text-slate-500' : 'text-violet-700'}`}>
+        <label htmlFor={id} className="text-sm font-medium text-slate-800">{label}</label>
+        <span className={`text-sm font-semibold tabular-nums ${value === 0 ? 'text-slate-500' : 'text-slate-900'}`}>
           {sign}{value}{unit}
         </span>
       </div>
@@ -36,7 +36,7 @@ function Slider({ id, label, value, min, max, step, unit, onChange }) {
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 w-full accent-violet-600 h-2 cursor-pointer"
+        className="mt-2 w-full accent-emerald-700 h-2 cursor-pointer"
       />
       <div className="mt-1 flex justify-between text-[11px] text-slate-400 tabular-nums">
         <span>{min}{unit}</span>
@@ -99,45 +99,45 @@ export default function WhatIfPanel({ basePayload, baselineAnalysis, scenarioAna
 
   if (!basePayload) {
     return (
-      <div className="p-5 rounded-2xl bg-white border border-slate-200 text-sm text-slate-500">
-        Run an analysis first, then try a hotter or drier future here.
+      <div className="p-5 rounded-xl bg-white border border-slate-200 text-sm text-slate-500">
+        Run an analysis first to test climate scenarios.
       </div>
     );
   }
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-violet-200 shadow-sm space-y-5">
+    <div className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-slate-600">
-            Move the sliders to test a hotter or drier climate. Scores and alerts update below.
+            Adjust temperature and rainfall to test a different climate. Scores and alerts update automatically.
           </p>
         </div>
         <div className="flex items-center gap-2">
           {active && (
-            <span className="px-2.5 py-1 text-[11px] font-bold tracking-wide rounded-full bg-violet-100 text-violet-800 border border-violet-200">
-              SIMULATED
+            <span className="px-2 py-0.5 text-[11px] font-medium tracking-wide rounded bg-violet-50 text-violet-800 border border-violet-200">
+              Simulated
             </span>
           )}
           <button
             type="button"
             onClick={reset}
             disabled={!active}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+            className="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
           >
-            Reset to today
+            Reset
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Slider id="whatif-temp" label="🌡️ Temperature change" value={tempC} min={-2} max={5} step={0.5} unit=" °C" onChange={setTempC} />
-        <Slider id="whatif-rain" label="🌧️ Rainfall change" value={rainPct} min={-50} max={30} step={5} unit="%" onChange={setRainPct} />
+        <Slider id="whatif-temp" label="Temperature change" value={tempC} min={-2} max={5} step={0.5} unit=" °C" onChange={setTempC} />
+        <Slider id="whatif-rain" label="Rainfall change" value={rainPct} min={-50} max={30} step={5} unit="%" onChange={setRainPct} />
       </div>
 
       {running && (
-        <div className="flex items-center gap-2 text-sm text-violet-800">
-          <span className="w-4 h-4 rounded-full border-2 border-violet-600 border-t-transparent animate-spin" />
+        <div className="flex items-center gap-2 text-sm text-slate-700">
+          <span className="w-4 h-4 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
           Re-running the analysis with the simulated climate…
         </div>
       )}
@@ -146,7 +146,7 @@ export default function WhatIfPanel({ basePayload, baselineAnalysis, scenarioAna
       {showResult && (
         <div className="space-y-4">
           <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Overall score: today → simulated</p>
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Overall score: baseline → simulated</p>
             <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {(scenarioAnalysis.strategies ?? []).map((s) => {
                 const base = (baselineAnalysis?.strategies ?? []).find((b) => b.key === s.key)?.scores?.overall
@@ -154,12 +154,12 @@ export default function WhatIfPanel({ basePayload, baselineAnalysis, scenarioAna
                 const now = s.scores?.overall;
                 const delta = base != null && now != null ? Math.round((now - base) * 10) / 10 : null;
                 return (
-                  <div key={s.key} className="p-3 rounded-xl border border-slate-200 bg-slate-50">
-                    <p className="text-xs font-semibold text-slate-600">{s.name}</p>
+                  <div key={s.key} className="p-3 rounded-md border border-slate-200 bg-slate-50">
+                    <p className="text-xs font-medium text-slate-600">{s.name}</p>
                     <p className="mt-1 text-sm tabular-nums text-slate-900">
-                      {base ?? '—'} → <span className="font-bold">{now ?? '—'}</span>
+                      {base ?? '—'} → <span className="font-semibold">{now ?? '—'}</span>
                       {delta != null && delta !== 0 && (
-                        <span className={`ml-2 text-xs font-bold ${delta < 0 ? 'text-red-600' : 'text-emerald-700'}`}>
+                        <span className={`ml-2 text-xs font-semibold ${delta < 0 ? 'text-red-600' : 'text-emerald-700'}`}>
                           {delta > 0 ? `▲ +${delta}` : `▼ ${Math.abs(delta)}`}
                         </span>
                       )}
@@ -171,11 +171,11 @@ export default function WhatIfPanel({ basePayload, baselineAnalysis, scenarioAna
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Alerts for the current rotation</p>
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Alerts for the current rotation</p>
             <div className="mt-2 flex flex-wrap gap-2 text-sm">
               {SEVERITY_ORDER.map((level) => (
-                <span key={level} className="px-3 py-1 rounded-full border border-slate-200 bg-white tabular-nums">
-                  <span className="capitalize font-semibold">{level}</span>: {before[level]} → <span className="font-bold">{after[level]}</span>
+                <span key={level} className="px-3 py-1 rounded-md border border-slate-200 bg-white tabular-nums">
+                  <span className="capitalize font-medium">{level}</span>: {before[level]} → <span className="font-semibold">{after[level]}</span>
                 </span>
               ))}
             </div>
