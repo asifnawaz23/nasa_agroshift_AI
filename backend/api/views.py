@@ -206,6 +206,33 @@ def _bare_windows(rotation):
     ]
 
 
+def _rotation_from_crop(crop, zone, templates, calendars):
+    """Current rotation when the form only gives the farmer's current crop.
+
+    - If the zone's typical rotation already grows that crop (e.g. wheat in cotton -> wheat),
+      use the typical rotation.
+    - Otherwise use that crop alone, at its usual sowing and harvest months for this zone.
+    - No crop, or a crop with no calendar: the zone's typical rotation.
+    """
+    default = templates[zone]["current_default"]["rotation"]
+    if not crop:
+        return default
+    if any(step["crop"] == crop for step in default["steps"]):
+        return default
+    cal = calendars.get((crop, zone))
+    if cal is None:
+        return default
+    return {
+        "cycle_years": 1,
+        "steps": [{
+            "year": 1,
+            "crop": crop,
+            "sow_month": cal["typical_sow_month"],
+            "harvest_month": cal["typical_harvest_month"],
+        }],
+    }
+
+
 def _vulnerable_months(profile, rotation, zone, calendars):
     """Months where a crop is in a sensitive growth stage and a matching stress
     signal is present, with reasons, crops and stages.
@@ -453,7 +480,9 @@ def analyze(request):
         current_rotation = data["current_rotation"]
 
         if current_rotation is None:
-            current_rotation = templates[zone]["current_default"]["rotation"]
+            current_rotation = _rotation_from_crop(
+                data.get("current_crop"), zone, templates, calendars
+            )
 
         # Generate the three rotation strategies.
         strategies = build_strategies(

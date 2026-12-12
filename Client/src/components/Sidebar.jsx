@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import mainLogo from '../assets/mainLogo.jpg';
 import { NAV_ITEMS } from './navItems';
+import Icon from './ui/Icon';
 
 /*
   Dashboard sidebar.
@@ -48,7 +49,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="hidden lg:flex absolute -right-3 top-7 z-10 w-6 h-6 items-center justify-center rounded-full bg-white text-slate-700 shadow-md ring-1 ring-slate-200 hover:bg-green-50 hover:text-green-700 transition"
+          className="hidden lg:flex absolute -right-3 top-5 z-10 w-6 h-6 items-center justify-center rounded-full bg-white text-slate-700 shadow-md ring-1 ring-slate-200 hover:text-emerald-700 transition"
           aria-label={collapsed ? 'Expand sidebar' : 'Minimize sidebar'}
           title={collapsed ? 'Expand sidebar' : 'Minimize sidebar'}
         >
@@ -68,7 +69,7 @@ export default function Sidebar({
 
         {/* Brand */}
         <div
-          className={`flex items-center justify-between h-20 px-6 ${
+          className={`flex items-center justify-between h-16 px-5 border-b border-white/5 ${
             collapsed ? 'lg:justify-center lg:px-0' : ''
           }`}
         >
@@ -76,14 +77,14 @@ export default function Sidebar({
             <img
               src={mainLogo}
               alt=""
-              className="w-10 h-10 p-1 rounded-xl bg-white object-contain shadow-[0_0_0_3px_rgba(246,178,60,0.25),0_4px_0_#cfcfcf]"
+              className="w-9 h-9 p-1 rounded-lg bg-white object-contain"
             />
             <div className={hideWhenMin}>
-              <p className="text-lg font-extrabold tracking-wide dash-gradient-text whitespace-nowrap">
+              <p className="text-base font-semibold text-white whitespace-nowrap">
                 AgroShift AI
               </p>
-              <p className="text-[10px] font-mono tracking-[0.2em] text-sky-300/80 uppercase whitespace-nowrap">
-                Mission control
+              <p className="text-xs text-white/50 whitespace-nowrap">
+                Crop rotation planner
               </p>
             </div>
           </div>
@@ -92,13 +93,13 @@ export default function Sidebar({
             onClick={onClose}
             aria-label="Close menu"
           >
-            ✕
+            <Icon name="x" className="w-5 h-5" />
           </button>
         </div>
 
         {/* Nav */}
         <nav className={`flex-1 py-4 space-y-1 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-4 lg:px-3' : 'px-4'}`}>
-          <p className={`px-3 mb-2 text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase ${hideWhenMin}`}>
+          <p className={`px-3 mb-2 text-[11px] font-medium tracking-wider text-white/40 uppercase ${hideWhenMin}`}>
             Workspace
           </p>
           {NAV_ITEMS.map((item) => {
@@ -117,22 +118,22 @@ export default function Sidebar({
                 title={collapsed ? item.label : undefined}
                 aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition
+                className={`group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition
                   ${collapsed ? 'lg:justify-center lg:px-0' : ''}
                   ${active
-                    ? 'bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    ? 'bg-white/10 text-white'
                     : 'text-white/65 hover:bg-white/5 hover:text-white'}
                   disabled:opacity-50 disabled:cursor-not-allowed`}
               >
                 {active && (
-                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-amber-300 to-green-400 shadow-[0_0_12px_rgba(95,191,74,0.8)]" />
+                  <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-emerald-400" />
                 )}
-                <span className={active ? 'text-green-300' : 'text-white/50 group-hover:text-white/80'}>
+                <span className={active ? 'text-emerald-300' : 'text-white/45 group-hover:text-white/75'}>
                   {item.icon}
                 </span>
                 <span className={`whitespace-nowrap ${hideWhenMin}`}>{item.label}</span>
                 {item.soon && (
-                  <span className={`ml-auto px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sky-400/15 text-sky-300 ${hideWhenMin}`}>
+                  <span className={`ml-auto px-2 py-0.5 text-[10px] font-semibold rounded-full bg-white/10 text-white/60 ${hideWhenMin}`}>
                     Soon
                   </span>
                 )}

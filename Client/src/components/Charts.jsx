@@ -12,9 +12,9 @@ import { useState } from 'react';
 
 // Each strategy always keeps the same color (color follows the strategy, not its rank)
 const STRATEGY_COLORS = {
-  current: '#2a78d6', // blue
-  water_saver: '#eb6834', // orange
-  soil_builder: '#1baf7a', // aqua
+  current: '#64748b', // slate: today's rotation (the baseline)
+  water_saver: '#2563eb', // blue: water
+  soil_builder: '#047857', // green: soil
 };
 const FALLBACK_COLOR = '#8a8986';
 
@@ -36,7 +36,7 @@ const colorOf = (key) => STRATEGY_COLORS[key] ?? FALLBACK_COLOR;
 
 function Card({ title, subtitle, action, children }) {
   return (
-    <section className="bg-white border border-gray-200 rounded-xl shadow-xs">
+    <section className="bg-white border border-slate-200 rounded-xl">
       <div className="flex items-start justify-between gap-4 px-6 pt-5">
         <div>
           <h2 className="text-base font-semibold text-gray-900">{title}</h2>
@@ -87,7 +87,7 @@ function OverallScores({ strategies }) {
       {strategies.map((s) => {
         const value = s.scores.overall;
         return (
-          <div key={s.key} className="p-5 bg-white border border-gray-200 rounded-xl shadow-xs">
+          <div key={s.key} className={`p-5 bg-white border rounded-xl ${value === best ? 'border-emerald-600 ring-1 ring-emerald-600' : 'border-slate-200'}`}>
             <div className="flex items-center justify-between">
               <p className="flex items-center gap-2 text-sm font-medium text-gray-600">
                 <span
@@ -98,13 +98,13 @@ function OverallScores({ strategies }) {
                 {s.name}
               </p>
               {value === best && (
-                <span className="px-2 py-0.5 text-xs font-semibold text-emerald-800 bg-emerald-50 rounded-full">
-                  ★ Best fit
+                <span className="px-2 py-0.5 text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded">
+                  Recommended
                 </span>
               )}
             </div>
 
-            <p className="mt-3 text-3xl font-bold text-gray-900 tabular-nums">
+            <p className="mt-3 text-3xl font-semibold text-slate-900 tabular-nums">
               {value}
               <span className="text-base font-medium text-gray-400">/100</span>
             </p>
@@ -277,7 +277,7 @@ export default function Charts({ analysis = null }) {
           <button
             type="button"
             onClick={() => setShowTable((v) => !v)}
-            className="shrink-0 px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition"
+            className="shrink-0 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 transition"
           >
             {showTable ? 'Show chart' : 'Show table'}
           </button>

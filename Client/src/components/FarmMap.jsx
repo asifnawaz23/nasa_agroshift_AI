@@ -12,6 +12,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { getLocations } from "../services/api";
+import Icon from "./ui/Icon";
 
 const DEFAULT_POSITION = [30.3753, 69.3451];
 
@@ -199,7 +200,7 @@ export default function FarmMap({ onLocationSelect }) {
       setLocating(false);
       if (err.code === err.PERMISSION_DENIED) {
         setError(
-          "Location access is blocked. Click the 🔒 icon in your browser's address bar, allow Location, then try again."
+          "Location access is blocked. Click the lock icon in your browser's address bar, allow Location, then try again."
         );
       } else if (err.code === err.TIMEOUT) {
         setError("Finding your location took too long. Try again, or search / click on the map.");
@@ -235,7 +236,7 @@ export default function FarmMap({ onLocationSelect }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
       {/* Map with floating controls */}
       {/* @container: the controls below adapt to the MAP's width (it is narrow beside the form) */}
       <div className="@container relative h-[460px] sm:h-[520px]">
@@ -268,7 +269,7 @@ export default function FarmMap({ onLocationSelect }) {
         <div className="absolute top-3 left-3 right-3 @xl:right-auto @xl:w-[380px] z-[1000]">
           <form
             onSubmit={searchLocation}
-            className="flex items-center gap-1 p-1.5 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg ring-1 ring-black/5"
+            className="flex items-center gap-1 p-1 bg-white rounded-lg shadow-md ring-1 ring-slate-200"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5 ml-2 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -285,7 +286,7 @@ export default function FarmMap({ onLocationSelect }) {
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-sm font-semibold text-white bg-green-600 rounded-xl hover:bg-green-700 disabled:opacity-50 transition"
+              className="px-3.5 py-1.5 text-sm font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800 disabled:opacity-50 transition"
             >
               {loading ? "…" : "Search"}
             </button>
@@ -293,15 +294,15 @@ export default function FarmMap({ onLocationSelect }) {
 
           {/* Results dropdown */}
           {results.length > 0 && (
-            <div className="mt-2 max-h-64 overflow-y-auto bg-white/95 backdrop-blur-md rounded-2xl shadow-xl ring-1 ring-black/5 divide-y divide-slate-100">
+            <div className="mt-2 max-h-64 overflow-y-auto bg-white rounded-lg shadow-lg ring-1 ring-slate-200 divide-y divide-slate-100">
               {results.map((result) => (
                 <button
                   key={result.place_id}
                   type="button"
                   onClick={() => handleResultSelect(result)}
-                  className="w-full flex items-start gap-3 text-left px-4 py-3 hover:bg-green-50 transition"
+                  className="w-full flex items-start gap-3 text-left px-4 py-3 hover:bg-slate-50 transition"
                 >
-                  <span className="mt-0.5 text-green-600" aria-hidden="true">📍</span>
+                  <Icon name="pin" className="w-4 h-4 mt-0.5 shrink-0 text-slate-400" />
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-slate-800 truncate">
                       {result.name || result.display_name}
@@ -323,10 +324,11 @@ export default function FarmMap({ onLocationSelect }) {
                   key={loc.slug}
                   type="button"
                   onClick={() => selectPosition([loc.lat, loc.lon], `${loc.name}, ${loc.country}`)}
-                  className="px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white/90 backdrop-blur-md rounded-full shadow ring-1 ring-black/5 hover:bg-green-50 hover:text-green-800 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded-md shadow-sm ring-1 ring-slate-200 hover:text-emerald-800 hover:ring-emerald-300 transition"
                   title={`${loc.zone} · ${loc.tier} data`}
                 >
-                  ⭐ {loc.name}
+                  <Icon name="pin" className="w-3.5 h-3.5 text-emerald-700" />
+                  {loc.name}
                 </button>
               ))}
             </div>
@@ -334,30 +336,30 @@ export default function FarmMap({ onLocationSelect }) {
 
           {/* Error */}
           {error && (
-            <div className="mt-2 px-4 py-2.5 text-sm text-red-700 bg-red-50/95 backdrop-blur rounded-xl shadow ring-1 ring-red-200">
+            <div className="mt-2 px-4 py-2.5 text-sm text-red-700 bg-red-50 rounded-lg shadow-sm ring-1 ring-red-200">
               {error}
             </div>
           )}
         </div>
 
         {/* ---- Layer switch + GPS (top-right) ---- */}
-        {/* pointer-events-none on the wrapper: its empty area never blocks the search or ⭐ buttons */}
+        {/* pointer-events-none on the wrapper: its empty area never blocks the search or featured buttons */}
         {/* Narrow map: bottom-right above the zoom buttons. Wide map: top-right */}
         <div className="absolute bottom-24 @xl:bottom-auto @xl:top-3 right-3 z-[1000] flex flex-col items-end gap-2 pointer-events-none">
-          <div className="pointer-events-auto flex p-1 bg-white/90 backdrop-blur-md rounded-xl shadow-lg ring-1 ring-black/5">
+          <div className="pointer-events-auto flex p-1 bg-white rounded-lg shadow-md ring-1 ring-slate-200">
             {Object.entries(MAP_LAYERS).map(([key, l]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setLayer(key)}
                 aria-pressed={layer === key}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition ${
                   layer === key
-                    ? "bg-slate-900 text-white shadow"
+                    ? "bg-slate-900 text-white"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                {key === "satellite" ? "🛰️ " : "🗺️ "}
+                <Icon name={key === "satellite" ? "layers" : "map"} className="w-3.5 h-3.5" />
                 {l.label}
               </button>
             ))}
@@ -369,7 +371,7 @@ export default function FarmMap({ onLocationSelect }) {
             disabled={locating}
             title={locating ? "Finding your location…" : "Use my current location"}
             aria-label="Use my current location"
-            className="pointer-events-auto flex items-center justify-center w-11 h-11 bg-white/90 backdrop-blur-md rounded-xl shadow-lg ring-1 ring-black/5 text-green-700 hover:bg-green-50 disabled:opacity-50 transition"
+            className="pointer-events-auto flex items-center justify-center w-10 h-10 bg-white rounded-lg shadow-md ring-1 ring-slate-200 text-slate-700 hover:text-emerald-700 disabled:opacity-50 transition"
           >
             <svg viewBox="0 0 24 24" className={`w-5 h-5 ${locating ? "animate-spin" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3.5" />
@@ -382,12 +384,12 @@ export default function FarmMap({ onLocationSelect }) {
         {/* ---- Selected location / hint (bottom) ---- */}
         <div className="absolute bottom-3 left-3 right-16 sm:right-auto sm:max-w-md z-[1000]">
           {position ? (
-            <div className="flex items-start gap-3 p-3.5 bg-white/90 backdrop-blur-md rounded-2xl shadow-lg ring-1 ring-black/5">
-              <span className="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-green-100 text-xl" aria-hidden="true">
-                🌾
+            <div className="flex items-start gap-3 p-3 bg-white rounded-lg shadow-md ring-1 ring-slate-200">
+              <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-md bg-emerald-50 text-emerald-700">
+                <Icon name="pin" className="w-5 h-5" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold tracking-wide text-green-700 uppercase">
+                <p className="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
                   Selected farm location
                 </p>
                 <p className="text-sm font-medium text-slate-900 truncate" title={selectedPlace}>
@@ -399,9 +401,9 @@ export default function FarmMap({ onLocationSelect }) {
               </div>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-slate-900/75 backdrop-blur rounded-full shadow">
-              <span aria-hidden="true">👆</span>
-              Search, use GPS, or click on the map to pick your farm
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-white bg-slate-900/80 rounded-md">
+              <Icon name="cursor" className="w-3.5 h-3.5" />
+              Search, use GPS, or click on the map to select your farm
             </div>
           )}
         </div>

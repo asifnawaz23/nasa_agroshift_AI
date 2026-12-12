@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { getCrops } from "../services/api";
+import Icon from "./ui/Icon";
 
 /*
   Simple farmer input form.
@@ -63,8 +64,8 @@ const defaultValues = {
 };
 
 const inputClass =
-  "mt-1.5 block w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500";
-const labelClass = "block text-sm font-medium text-gray-700";
+  "mt-1.5 block w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600";
+const labelClass = "block text-sm font-medium text-slate-700";
 const errorClass = "mt-1 text-xs text-red-600";
 
 // Convert form values to the backend request body
@@ -84,7 +85,7 @@ function toApiPayload(data) {
     // The backend expects { cycle_years, steps: [...] } or null.
     // null = use the typical rotation for this climate zone.
     current_rotation: null,
-    // Extra info for the backend team (currently ignored by /api/analyze/)
+    // With current_rotation null, the backend builds the current rotation from this crop
     current_crop: data.currentCrop,
     priorities,
     constraints: {
@@ -134,33 +135,27 @@ export default function FarmerInputForm({ location, onSubmit }) {
     <form
       onSubmit={handleSubmit(submit)}
       noValidate
-      className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-5"
+      className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5"
     >
-      <div>
-        <h2 className="text-lg font-semibold text-gray-900">Farm Details</h2>
-        <p className="text-sm text-gray-500 mt-1">
-          Tell us about your farm to get crop rotation recommendations.
-        </p>
-      </div>
-
       {/* Location from the map */}
       <div
-        className={`p-4 rounded-lg ${
-          location ? "bg-green-50" : "bg-amber-50 border border-amber-200"
+        className={`px-4 py-3 rounded-md border ${
+          location ? "bg-slate-50 border-slate-200" : "bg-amber-50 border-amber-200"
         }`}
       >
         {location ? (
           <>
-            <p className="text-sm font-semibold text-green-800">
-              📍 {location.placeName || "Selected farm"}
+            <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
+              <Icon name="pin" className="w-4 h-4 shrink-0 text-emerald-700" />
+              <span className="truncate">{location.placeName || "Selected farm"}</span>
             </p>
-            <p className="text-xs text-gray-600 mt-1">
+            <p className="mt-1 ml-6 font-mono text-xs text-slate-500">
               Lat {location.latitude.toFixed(5)}, Lon {location.longitude.toFixed(5)}
             </p>
           </>
         ) : (
           <p className="text-sm text-amber-800">
-            Select your farm location on the map above first.
+            Select your farm location on the map first.
           </p>
         )}
         {errors.location && <p className={errorClass}>{errors.location.message}</p>}
@@ -229,7 +224,7 @@ export default function FarmerInputForm({ location, onSubmit }) {
         {/* Soil type */}
         <div>
           <label htmlFor="soilType" className={labelClass}>
-            Soil type <span className="text-gray-400">(optional)</span>
+            Soil type <span className="font-normal text-slate-400">(optional)</span>
           </label>
           <select id="soilType" className={inputClass} {...register("soilType")}>
             <option value="">I don&apos;t know — use soil data</option>
@@ -265,13 +260,13 @@ export default function FarmerInputForm({ location, onSubmit }) {
       {/* Priorities */}
       <fieldset>
         <legend className={labelClass}>
-          What are your priorities? <span className="text-gray-400 font-normal">(select one or more)</span>
+          Priorities <span className="text-slate-400 font-normal">(select one or more)</span>
         </legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {PRIORITY_OPTIONS.map((p) => (
             <label
               key={p.value}
-              className="cursor-pointer has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600 px-3.5 py-2 text-sm border border-gray-300 rounded-full text-gray-700 hover:border-green-500 transition"
+              className="cursor-pointer has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-800 has-[:checked]:border-emerald-600 px-3 py-1.5 text-sm border border-slate-300 rounded-md text-slate-700 hover:border-slate-400 transition"
             >
               <input
                 type="checkbox"
@@ -289,20 +284,20 @@ export default function FarmerInputForm({ location, onSubmit }) {
       </fieldset>
 
       {/* Buttons */}
-      <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
+      <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
         <button
           type="button"
           onClick={() => reset({ ...defaultValues, location: location ?? null })}
-          className="px-4 py-2.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200"
+          className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
         >
           Reset
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-6 py-2.5 text-sm font-semibold text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-50"
+          className="px-5 py-2 text-sm font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800 disabled:opacity-50"
         >
-          {isSubmitting ? "Analyzing…" : "Analyze my farm"}
+          {isSubmitting ? "Analyzing…" : "Run analysis"}
         </button>
       </div>
     </form>

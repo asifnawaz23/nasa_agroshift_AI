@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { Link, useLocation } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import { NAV_ITEMS } from '../components/navItems';
 import Header from '../components/Header';
@@ -15,33 +15,40 @@ import ExplanationCard from '../components/ExplanationCard';
 import WhatIfPanel from '../components/WhatIfPanel';
 import WeatherPanel from '../components/WeatherPanel';
 import StrategyComparison from '../components/StrategyComparison';
+import Icon from '../components/ui/Icon';
+import { logout } from '../features/auth/authSlice';
 import './Dashboard.css';
 
 /* ---------- Small building blocks ---------- */
 
-// Small coloured chip shown next to a section title (e.g. "✓ Selected", "Required")
+// Status label shown next to a section title (e.g. "Selected", "Required")
 const CHIP_TONES = {
-  done: 'bg-green-50 text-green-700 border-green-200',
+  done: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   todo: 'bg-amber-50 text-amber-800 border-amber-200',
-  info: 'bg-sky-50 text-sky-700 border-sky-200',
+  info: 'bg-slate-50 text-slate-700 border-slate-200',
   muted: 'bg-slate-50 text-slate-500 border-slate-200',
+};
+const CHIP_DOTS = {
+  done: 'bg-emerald-500',
+  todo: 'bg-amber-500',
+  info: 'bg-sky-500',
+  muted: 'bg-slate-400',
 };
 
 function Section({ id, step, title, subtitle, status, children }) {
   return (
-    <section id={id} className="scroll-mt-24 dash-rise">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-3">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-green-500 to-emerald-700 text-white text-sm font-bold shadow-md shadow-green-600/30">
-            {step}
-          </span>
+    <section id={id} className="scroll-mt-24">
+      <div className="flex flex-wrap items-end justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
+        <div className="flex items-baseline gap-3">
+          <span className="text-xs font-semibold tabular-nums text-slate-400">{String(step).padStart(2, '0')}</span>
           <div>
-            <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+            <h2 className="text-base font-semibold text-slate-900">{title}</h2>
             {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
           </div>
         </div>
         {status && (
-          <span className={`px-2.5 py-1 text-xs font-semibold rounded-full border ${CHIP_TONES[status.tone]}`}>
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border ${CHIP_TONES[status.tone]}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${CHIP_DOTS[status.tone]}`} aria-hidden="true" />
             {status.text}
           </span>
         )}
@@ -51,65 +58,48 @@ function Section({ id, step, title, subtitle, status, children }) {
   );
 }
 
-function StatCard({ label, value, hint, icon, tone = 'green', example = false, empty = false }) {
-  const tones = {
-    green: { icon: 'from-green-500/15 to-emerald-500/5 text-green-700', bar: 'from-green-400 to-emerald-600' },
-    blue: { icon: 'from-sky-500/15 to-blue-500/5 text-sky-700', bar: 'from-sky-400 to-blue-600' },
-    amber: { icon: 'from-amber-400/20 to-orange-400/5 text-amber-700', bar: 'from-amber-300 to-orange-500' },
-    violet: { icon: 'from-violet-500/15 to-indigo-500/5 text-violet-700', bar: 'from-violet-400 to-indigo-600' },
-  };
+function StatCard({ label, value, hint, icon, example = false, empty = false }) {
   return (
     <div
-      className={`dash-card relative overflow-hidden p-5 bg-white border rounded-2xl shadow-sm ${
-        example ? 'border-amber-300 border-dashed' : 'border-slate-200/80'
+      className={`relative p-5 bg-white border rounded-xl ${
+        example ? 'border-amber-300 border-dashed' : 'border-slate-200'
       }`}
     >
-      {/* Coloured accent strip */}
-      <span
-        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${tones[tone].bar} ${empty ? 'opacity-30' : ''}`}
-        aria-hidden="true"
-      />
       {example && (
-        <span className="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-amber-800 bg-amber-100 rounded uppercase">
+        <span className="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-800 bg-amber-50 border border-amber-200 rounded uppercase">
           Example
         </span>
       )}
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
-          <p
-            className={`mt-2 text-xl font-bold truncate ${empty ? 'text-slate-300' : 'text-slate-900'}`}
-            title={typeof value === 'string' ? value : undefined}
-          >
-            {value}
-          </p>
-          {hint && <p className="mt-1 text-xs text-slate-500 truncate">{hint}</p>}
-        </div>
-        <span
-          className={`shrink-0 flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br text-2xl ring-1 ring-black/5 ${tones[tone].icon}`}
-        >
-          {icon}
-        </span>
+      <div className="flex items-center gap-2 text-slate-500">
+        <Icon name={icon} className="w-4 h-4" />
+        <p className="text-xs font-medium tracking-wide uppercase">{label}</p>
       </div>
+      <p
+        className={`mt-3 text-xl font-semibold truncate ${empty ? 'text-slate-300' : 'text-slate-900'}`}
+        title={typeof value === 'string' ? value : undefined}
+      >
+        {value}
+      </p>
+      {hint && <p className="mt-1 text-xs text-slate-500 truncate">{hint}</p>}
     </div>
   );
 }
 
-/* Progress through the 3 steps, shown in the welcome banner */
+/* Progress through the 3 steps, shown in the overview banner */
 function ProgressTracker({ steps, onStepClick }) {
   const doneCount = steps.filter((s) => s.done).length;
   const current = steps.findIndex((s) => !s.done);
   return (
     <div className="mt-6 max-w-lg">
-      <div className="flex items-center justify-between text-xs font-semibold">
-        <span className="text-white/80">
-          {doneCount === steps.length ? 'All steps complete 🎉' : `Step ${current + 1} of ${steps.length}`}
+      <div className="flex items-center justify-between text-xs font-medium">
+        <span className="text-white/70">
+          {doneCount === steps.length ? 'All steps complete' : `Step ${current + 1} of ${steps.length}`}
         </span>
-        <span className="text-amber-300">{Math.round((doneCount / steps.length) * 100)}%</span>
+        <span className="text-white/70 tabular-nums">{Math.round((doneCount / steps.length) * 100)}%</span>
       </div>
-      <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
+      <div className="mt-2 h-1 rounded-full bg-white/15 overflow-hidden">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-amber-300 via-green-400 to-emerald-500 transition-all duration-700"
+          className="h-full rounded-full bg-emerald-400 transition-all duration-700"
           style={{ width: `${(doneCount / steps.length) * 100}%` }}
         />
       </div>
@@ -119,18 +109,18 @@ function ProgressTracker({ steps, onStepClick }) {
             <button
               type="button"
               onClick={() => onStepClick(s.target)}
-              className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold border backdrop-blur transition
+              className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-md text-left text-xs font-medium border transition
                 ${s.done
-                  ? 'bg-green-400/15 border-green-300/30 text-green-100'
+                  ? 'bg-emerald-400/10 border-emerald-300/30 text-emerald-100'
                   : i === current
-                    ? 'bg-white/15 border-white/30 text-white'
-                    : 'bg-white/5 border-white/10 text-white/50 hover:text-white/80'}`}
+                    ? 'bg-white/10 border-white/30 text-white'
+                    : 'bg-transparent border-white/10 text-white/50 hover:text-white/80'}`}
             >
               <span
-                className={`flex items-center justify-center w-5 h-5 shrink-0 rounded-full text-[10px] font-bold
-                  ${s.done ? 'bg-green-400 text-green-950' : 'bg-white/20 text-white'}`}
+                className={`flex items-center justify-center w-5 h-5 shrink-0 rounded-full text-[10px] font-semibold
+                  ${s.done ? 'bg-emerald-400 text-emerald-950' : 'bg-white/15 text-white'}`}
               >
-                {s.done ? '✓' : i + 1}
+                {s.done ? <Icon name="check" className="w-3 h-3" strokeWidth={3} /> : i + 1}
               </span>
               <span className="truncate">{s.label}</span>
             </button>
@@ -148,16 +138,11 @@ const DATA_BADGES = [
   { name: 'SoilGrids', text: 'Soil' },
 ];
 
-function greeting() {
-  const h = new Date().getHours();
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
-}
-
 /* ---------- Page ---------- */
 
 export default function Dashboard() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Desktop minimize — remembered in this browser
   const [collapsed, setCollapsed] = useState(() => {
@@ -196,7 +181,7 @@ export default function Dashboard() {
 
   const user = useSelector((s) => s.auth.user);
   const email = user?.email ?? '';
-  const name = user?.full_name?.split(' ')[0] || (email ? email.split('@')[0] : 'Farmer');
+  const name = user?.full_name || (email ? email.split('@')[0] : 'Farmer');
 
   // What the cards and charts display: your real results, else the example (if opened), else nothing
   const shown = analysis ?? (showExample ? mockAnalysis : null);
@@ -294,8 +279,13 @@ export default function Dashboard() {
 
   const activeLabel = NAV_ITEMS.find((n) => n.id === activeId)?.label ?? 'Overview';
 
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate('/login', { replace: true });
+  };
+
   return (
-    <div className="min-h-screen flex bg-gradient-to-br from-slate-50 via-white to-emerald-50/40">
+    <div className="min-h-screen flex bg-slate-50">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -306,25 +296,27 @@ export default function Dashboard() {
       />
 
       <div className="flex-1 flex flex-col min-w-0">
-        <Header title={activeLabel} onMenuClick={() => setSidebarOpen(true)} />
+        <Header
+          title={activeLabel}
+          onMenuClick={() => setSidebarOpen(true)}
+          onLogout={handleLogout}
+        />
 
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-10">
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-12">
           {/* ---------- Overview ---------- */}
           <section id="overview" className="scroll-mt-24 space-y-6">
-            <div className="dash-hero dash-rise rounded-3xl px-6 py-8 sm:px-10 sm:py-10 text-white shadow-xl shadow-slate-900/20">
-              <div className="dash-orbit" aria-hidden="true" />
-              <div className="dash-globe" aria-hidden="true" />
-
-              <div className="relative max-w-xl">
-                <p className="text-[11px] font-mono tracking-[0.22em] text-sky-300 uppercase">
-                  Earth data · Smarter farms
+            <div className="dash-hero rounded-xl px-6 py-7 sm:px-8 sm:py-8 text-white">
+              <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-xl">
+                <p className="text-xs font-medium tracking-wider text-emerald-200/80 uppercase">
+                  Farm overview
                 </p>
-                <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">
-                  {greeting()}, <span className="dash-gradient-text capitalize">{name}</span> 👋
+                <h1 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+                  Welcome, <span className="capitalize">{name}</span>
                 </h1>
-                <p className="mt-3 text-sm sm:text-base text-white/70">
-                  Pick your field, tell us about it, and let satellite data find the
-                  best crop rotation for you.
+                <p className="mt-2 text-sm text-white/70">
+                  Select your field, provide farm details, and compare crop-rotation strategies
+                  based on NASA climate and soil data.
                 </p>
 
                 <ProgressTracker
@@ -336,13 +328,14 @@ export default function Dashboard() {
                   ]}
                 />
 
+              </div>
                 <button
                   type="button"
                   onClick={() => goTo(farmLocation ? 'details' : 'location')}
-                  className="mt-7 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-slate-900 bg-gradient-to-b from-amber-200 via-amber-400 to-orange-500 shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_5px_0_#a8621a,0_14px_24px_-8px_rgba(232,145,42,.7)] active:translate-y-1 active:shadow-[0_1px_0_#a8621a] transition"
+                  className="self-start lg:self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-emerald-950 bg-white hover:bg-emerald-50 transition"
                 >
-                  {submitted ? 'Update my farm' : farmLocation ? 'Add farm details' : 'Start with your location'}
-                  <span aria-hidden="true">→</span>
+                  {submitted ? 'Update farm details' : farmLocation ? 'Add farm details' : 'Select farm location'}
+                  <Icon name="arrowRight" className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -356,15 +349,13 @@ export default function Dashboard() {
                     ? `${farmLocation.latitude.toFixed(3)}, ${farmLocation.longitude.toFixed(3)}`
                     : 'Pick it on the map below'
                 }
-                icon="📍"
-                tone="green"
+                icon="pin"
               />
               <StatCard
                 label="Best strategy"
                 value={best?.name ?? '—'}
                 hint={best ? `Overall score ${best.scores.overall}/100` : 'Run an analysis to see this'}
-                icon="🌱"
-                tone="amber"
+                icon="sprout"
                 example={isExample}
                 empty={!best}
               />
@@ -372,8 +363,7 @@ export default function Dashboard() {
                 label="Potential gain"
                 value={shown ? (gain > 0 ? `+${gain} pts` : 'No gain') : '—'}
                 hint={shown ? 'vs your current rotation' : 'Run an analysis to see this'}
-                icon="📈"
-                tone="blue"
+                icon="trendUp"
                 example={isExample}
                 empty={!shown}
               />
@@ -389,28 +379,23 @@ export default function Dashboard() {
                       : 'No analysis yet'
                 }
                 hint={(shown?.data_quality?.sources ?? ['NASA POWER', 'SoilGrids']).join(' · ')}
-                icon="🛰️"
-                tone="violet"
+                icon="database"
                 example={isExample}
                 empty={!shown}
               />
             </div>
 
             {/* Data sources strip */}
-            <div className="flex flex-wrap items-center gap-2 px-4 py-3 rounded-2xl bg-white/70 border border-slate-200/80">
-              <span className="me-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Powered by</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 rounded-xl bg-white border border-slate-200">
+              <span className="text-xs font-medium tracking-wide text-slate-500 uppercase">Data sources</span>
               {DATA_BADGES.map((d) => (
-                <span
-                  key={d.name}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-slate-50 border border-slate-200"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500" aria-hidden="true" />
+                <span key={d.name} className="inline-flex items-center gap-1.5 text-xs">
                   <span className="font-semibold text-slate-800">{d.name}</span>
-                  <span className="text-slate-500">{d.text}</span>
+                  <span className="text-slate-400">{d.text}</span>
                 </span>
               ))}
-              <Link to="/about#about-data" className="ms-auto text-xs font-semibold text-green-700 hover:underline">
-                About the data →
+              <Link to="/about#about-data" className="ms-auto inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline">
+                About the data <Icon name="arrowRight" className="w-3.5 h-3.5" />
               </Link>
             </div>
           </section>
@@ -422,7 +407,7 @@ export default function Dashboard() {
               step="1"
               title="Farm location"
               subtitle="Search, use GPS, or click on the map"
-              status={farmLocation ? { tone: 'done', text: '✓ Selected' } : { tone: 'todo', text: 'Required' }}
+              status={farmLocation ? { tone: 'done', text: 'Selected' } : { tone: 'todo', text: 'Required' }}
             >
               {/* `isolate` keeps Leaflet's high z-index map layers under the sticky header */}
               <div className="isolate">
@@ -434,10 +419,10 @@ export default function Dashboard() {
               id="details"
               step="2"
               title="Farm details"
-              subtitle="A few quick questions about your field"
+              subtitle="Crop, soil, water and priorities"
               status={
                 submitted
-                  ? { tone: 'done', text: '✓ Submitted' }
+                  ? { tone: 'done', text: 'Submitted' }
                   : farmLocation
                     ? { tone: 'todo', text: 'Next step' }
                     : { tone: 'muted', text: 'Pick a location first' }
@@ -455,9 +440,9 @@ export default function Dashboard() {
             subtitle="How each strategy scores for your farm"
             status={
               analyzing
-                ? { tone: 'info', text: '⏳ Analyzing…' }
+                ? { tone: 'info', text: 'Analyzing…' }
                 : analysis
-                  ? { tone: 'done', text: '✓ Live results' }
+                  ? { tone: 'done', text: 'Live results' }
                   : isExample
                     ? { tone: 'todo', text: 'Example' }
                     : { tone: 'muted', text: 'Waiting for your farm' }
@@ -465,14 +450,14 @@ export default function Dashboard() {
           >
             <div className="space-y-4">
               {analyzing && (
-                <div className="flex items-center gap-3 p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm text-sky-800">
-                  <span className="w-4 h-4 rounded-full border-2 border-sky-600 border-t-transparent animate-spin" />
+                <div className="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 text-sm text-slate-700">
+                  <span className="w-4 h-4 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
                   Analyzing your farm with NASA POWER and SoilGrids data… this can take a few seconds.
                 </div>
               )}
 
               {analyzeError && (
-                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-sm text-red-700" role="alert">
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700" role="alert">
                   <p className="font-semibold">Analysis failed</p>
                   <p className="mt-1">{analyzeError}</p>
                 </div>
@@ -491,9 +476,10 @@ export default function Dashboard() {
               {/* Alerts from the analysis: { severity_label, reason, action, month, crops, ... } */}
               {analysis?.alerts?.length > 0 && (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-slate-900">
-                    ⚠️ Risk alerts for your current rotation
-                    <span className={`ml-2 px-2 py-0.5 text-[11px] font-bold rounded-full border ${simulated ? 'bg-violet-100 text-violet-800 border-violet-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-900">
+                    <Icon name="alert" className="w-4 h-4 text-amber-600" />
+                    Risk alerts for your current rotation
+                    <span className={`px-2 py-0.5 text-[11px] font-medium rounded border ${simulated ? 'bg-violet-50 text-violet-800 border-violet-200' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
                       {simulated ? 'SIMULATED' : 'HISTORICAL (2006–2025)'}
                     </span>
                   </p>
@@ -503,13 +489,18 @@ export default function Dashboard() {
                       const tone =
                         level === 'critical'
                           ? 'border-red-200 bg-red-50 text-red-700'
-                          : level === 'warning' || level === 'serious'
+                          : level === 'high' || level === 'warning' || level === 'serious'
                             ? 'border-amber-200 bg-amber-50 text-amber-800'
-                            : 'border-sky-200 bg-sky-50 text-sky-800';
+                            : 'border-slate-200 bg-slate-50 text-slate-700';
+                      const bar =
+                        level === 'critical' ? 'bg-red-500'
+                          : level === 'high' || level === 'warning' || level === 'serious' ? 'bg-amber-500'
+                            : 'bg-slate-300';
                       return (
-                        <div key={i} className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div key={i} className="relative p-4 pl-5 overflow-hidden rounded-xl bg-white border border-slate-200">
+                          <span className={`absolute inset-y-0 left-0 w-1 ${bar}`} aria-hidden="true" />
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className={`px-2 py-0.5 text-[11px] font-semibold rounded-full border ${tone}`}>
+                            <span className={`px-2 py-0.5 text-[11px] font-medium rounded border ${tone}`}>
                               {a.severity_label || a.severity || 'Alert'}
                             </span>
                             {a.type && (
@@ -520,8 +511,8 @@ export default function Dashboard() {
                           </div>
                           <p className="mt-2 text-sm text-slate-800">{a.reason || a.message || a.title}</p>
                           {a.action && (
-                            <p className="mt-2 text-sm text-emerald-800">
-                              <span className="font-semibold">What to do: </span>
+                            <p className="mt-2 text-sm text-slate-600">
+                              <span className="font-semibold text-slate-800">Recommended action: </span>
                               {a.action}
                             </p>
                           )}
@@ -534,8 +525,8 @@ export default function Dashboard() {
 
               {/* Data quality warnings */}
               {analysis?.data_quality?.warnings?.length > 0 && (
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Data notes</p>
+                <div className="p-4 rounded-xl bg-white border border-slate-200">
+                  <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">Data notes</p>
                   <ul className="mt-1 list-disc pl-5 text-sm text-slate-600 space-y-0.5">
                     {analysis.data_quality.warnings.map((w, i) => (
                       <li key={i}>{w}</li>
@@ -546,23 +537,23 @@ export default function Dashboard() {
 
               {/* Example banner — makes it impossible to mistake sample numbers for your farm */}
               {isExample && (
-                <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-amber-50 border border-dashed border-amber-300">
                   <p className="text-sm text-amber-900">
-                    <span className="font-bold">EXAMPLE — not your farm.</span> These are sample numbers
+                    <span className="font-semibold">Example data, not your farm.</span> These are sample numbers
                     to show what the analysis looks like.
                   </p>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => setShowExample(false)}
-                      className="px-3 py-1.5 text-xs font-semibold text-amber-900 bg-white border border-amber-300 rounded-lg hover:bg-amber-100"
+                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
                     >
                       Clear example
                     </button>
                     <button
                       type="button"
                       onClick={() => goTo(farmLocation ? 'details' : 'location')}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-green-600 rounded-lg hover:bg-green-700"
+                      className="px-3 py-1.5 text-xs font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800"
                     >
                       Analyze my farm
                     </button>
@@ -579,21 +570,23 @@ export default function Dashboard() {
               ) : (
                 !analyzing && (
                   /* Empty state: no fake numbers before the farmer runs an analysis */
-                  <div className="p-8 text-center bg-white border-2 border-dashed border-slate-200 rounded-2xl">
-                    <span className="text-4xl" aria-hidden="true">🌾</span>
-                    <h3 className="mt-3 text-lg font-bold text-slate-900">Your results will appear here</h3>
+                  <div className="p-8 text-center bg-white border border-slate-200 rounded-xl">
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-slate-100 text-slate-500">
+                      <Icon name="chart" className="w-5 h-5" />
+                    </span>
+                    <h3 className="mt-3 text-base font-semibold text-slate-900">No analysis yet</h3>
                     <p className="mt-1 text-sm text-slate-500">
-                      We compare crop-rotation strategies for your exact field using NASA climate and soil data.
+                      Results compare crop-rotation strategies for your field using NASA climate and soil data.
                     </p>
 
                     <ol className="mt-6 grid gap-3 text-left sm:grid-cols-3 max-w-2xl mx-auto">
                       {[
-                        ['1', 'Pick your farm', farmLocation ? 'Done ✓' : 'Search or click on the map'],
-                        ['2', 'Add farm details', 'Crop, water and your main goal'],
-                        ['3', 'Analyze', 'Scores, risk alerts and advice'],
+                        ['1', 'Select location', farmLocation ? 'Completed' : 'Search or click on the map'],
+                        ['2', 'Add farm details', 'Crop, water and priorities'],
+                        ['3', 'Run analysis', 'Scores, risk alerts and advice'],
                       ].map(([n, title, text]) => (
-                        <li key={n} className="flex gap-3 p-3 rounded-xl bg-slate-50">
-                          <span className="flex items-center justify-center w-7 h-7 shrink-0 rounded-lg bg-green-600 text-white text-sm font-bold">
+                        <li key={n} className="flex gap-3 p-3 rounded-lg border border-slate-200">
+                          <span className="flex items-center justify-center w-6 h-6 shrink-0 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
                             {n}
                           </span>
                           <div>
@@ -608,16 +601,16 @@ export default function Dashboard() {
                       <button
                         type="button"
                         onClick={() => goTo(farmLocation ? 'details' : 'location')}
-                        className="px-5 py-2.5 text-sm font-semibold text-white bg-green-600 rounded-xl hover:bg-green-700"
+                        className="px-4 py-2 text-sm font-medium text-white bg-emerald-700 rounded-lg hover:bg-emerald-800"
                       >
-                        {farmLocation ? 'Add farm details →' : 'Start with your location →'}
+                        {farmLocation ? 'Add farm details' : 'Select farm location'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowExample(true)}
-                        className="px-5 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50"
+                        className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
                       >
-                        See an example
+                        View example
                       </button>
                     </div>
                   </div>
@@ -634,8 +627,8 @@ export default function Dashboard() {
           <Section
             id="whatif"
             step="4"
-            title="What if the climate changes?"
-            subtitle="Test a hotter or drier future for your farm"
+            title="Climate scenarios"
+            subtitle="Test how a hotter or drier climate would affect the results"
           >
             <WhatIfPanel
               key={baselineAnalysis?.analysis_id ?? 'none'}
@@ -651,8 +644,8 @@ export default function Dashboard() {
           <Section
             id="weather"
             step="5"
-            title="Weather at your farm"
-            subtitle="Current weather and the week ahead (or the week gone by)"
+            title="Local weather"
+            subtitle="Current conditions and the 7-day forecast or history"
           >
             <WeatherPanel location={farmLocation} />
           </Section>
@@ -661,9 +654,9 @@ export default function Dashboard() {
           <Section
             id="assistant"
             step="6"
-            title="Farm assistant"
-            subtitle="Ask about crops or your analysis"
-            status={{ tone: 'info', text: 'EN · اردو · سنڌي · پنجابی' }}
+            title="AI assistant"
+            subtitle="Questions about crops, soil, water or your analysis"
+            status={{ tone: 'info', text: 'English · اردو · سنڌي · پنجابی' }}
           >
             {/* Only real results go to the assistant — never the example */}
             <ChatPanel analysis={analysis} />

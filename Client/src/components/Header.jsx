@@ -6,8 +6,9 @@ import { getHealth } from '../services/api';
   Props:
     title       – current section name
     onMenuClick – opens the mobile sidebar
+    onLogout    – logs the current user out
 */
-export default function Header({ title, onMenuClick }) {
+export default function Header({ title, onMenuClick, onLogout }) {
   // GET /api/health/ -> is the backend reachable? (re-checked every 30 s)
   const [online, setOnline] = useState(null); // null = checking
   useEffect(() => {
@@ -21,7 +22,7 @@ export default function Header({ title, onMenuClick }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 h-16 px-4 sm:px-8 bg-white/75 backdrop-blur-xl border-b border-slate-200/70">
+    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 h-16 px-4 sm:px-8 bg-white border-b border-slate-200">
       <div className="flex items-center gap-3 min-w-0">
         <button
           className="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100"
@@ -40,6 +41,29 @@ export default function Header({ title, onMenuClick }) {
       </div>
 
       <div className="flex items-center gap-3">
+        {onLogout && (
+          <button
+            type="button"
+            onClick={onLogout}
+            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-slate-700 rounded-lg hover:bg-slate-100 hover:text-red-700 transition"
+            aria-label="Log out"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 5H5v14h5" />
+              <path d="M14 8l4 4-4 4M18 12H9" />
+            </svg>
+            <span className="hidden sm:inline">Log out</span>
+          </button>
+        )}
         <div
           className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold ${
             online === false
