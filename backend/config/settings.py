@@ -40,7 +40,11 @@ def _env_list(name, default=""):
 # Render sets RENDER=true. Locally DEBUG defaults to on; on Render it defaults to off.
 # An explicit DEBUG=0/1 always wins.
 ON_RENDER = os.getenv("RENDER", "").lower() == "true"
-DEBUG = os.getenv("DEBUG", "0" if ON_RENDER else "1") == "1"
+# Vercel sets VERCEL=1 at build and run time. The function's disk is read-only except /tmp.
+ON_VERCEL = os.getenv("VERCEL", "") == "1"
+DEBUG = os.getenv("DEBUG", "0" if (ON_RENDER or ON_VERCEL) else "1") == "1"
+if ON_VERCEL:
+    os.environ.setdefault("FIELDSHIFT_CACHE_DIR", "/tmp/fieldshift-cache")
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("SECRET_KEY", "")
@@ -52,6 +56,8 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = _env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 if ON_RENDER and os.getenv("RENDER_EXTERNAL_HOSTNAME"):
     ALLOWED_HOSTS.append(os.getenv("RENDER_EXTERNAL_HOSTNAME"))
+if ON_VERCEL:
+    ALLOWED_HOSTS.append(".vercel.app")
 
 
 # Application definition
@@ -189,6 +195,10 @@ STORAGES = {
 # Local development: serve app static files straight from the apps (no collectstatic needed).
 WHITENOISE_USE_FINDERS = DEBUG
 WHITENOISE_AUTOREFRESH = DEBUG
+if ON_VERCEL:
+    # No collectstatic step on Vercel: serve admin/DRF assets from the apps, no manifest.
+    STORAGES["staticfiles"] = {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"}
+    WHITENOISE_USE_FINDERS = True
 
 # Render terminates HTTPS in front of Gunicorn.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -224,6 +234,13 @@ CORS_ALLOWED_ORIGIN_REGEXES = _env_list("CORS_ALLOWED_ORIGIN_REGEXES")
 if DEBUG:
     # Vite moves to 5174, 5175... when 5173 is busy; allow any local port in dev.
     CORS_ALLOWED_ORIGIN_REGEXES += [r"^http://(localhost|127\.0\.0\.1):\d+$"]
+if ON_VERCEL and not CORS_ALLOWED_ORIGIN_REGEXES:
+    # The agro_shift frontend project: its production domain and its deployment/branch URLs
+    # (agroshift-<hash>-ahmed-musabs-projects.vercel.app). Override with the env variable.
+    CORS_ALLOWED_ORIGIN_REGEXES = [
+        r"^https://agroshift-three\.vercel\.app$",
+        r"^https://agroshift(-[a-z0-9-]+)?-ahmed-musabs-projects\.vercel\.app$",
+    ]
 CSRF_TRUSTED_ORIGINS = _env_list("CSRF_TRUSTED_ORIGINS")
 
 # Cloudinary (profile pictures and other uploaded media).
