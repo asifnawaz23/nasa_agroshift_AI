@@ -1,0 +1,12 @@
+venv
+.venv
+node_modules
+package.json
+package-lock.json
+.env
+.env.*
+**/__pycache__
+.pytest_cache
+.cache
+media
+staticfiles
